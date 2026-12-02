@@ -1,0 +1,10 @@
+gate:
+  name: Covenant reader go-live gate
+  max_critical_failures: 0
+  rules:
+    - name: all agreements
+      min_pass: 11
+    - name: edge agreements
+      group: edge
+      min_pass_rate: 0.85
+      on_fail: partial

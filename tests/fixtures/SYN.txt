@@ -1,0 +1,23 @@
+CREDIT AGREEMENT dated as of January 15, 2026 among SYNTHETIC HOLDINGS, INC., as Borrower, and the Lenders party hereto.
+
+TABLE OF CONTENTS
+Section 1.01 Defined Terms 1
+Section 7.11 Financial Covenants 88
+
+ARTICLE I DEFINITIONS
+
+Section 1.01 Defined Terms.
+
+"Consolidated EBITDA" means Consolidated Net Income plus depreciation and amortization plus the amount of cost savings and synergies projected by the Borrower in good faith to be realized within 18 months, net of the amount of actual benefits realized.
+
+"Consolidated Total Net Debt" means Consolidated Total Debt minus Unrestricted Cash in an amount not to exceed $25,000,000.
+
+"Consolidated Total Net Leverage Ratio" means the ratio of Consolidated Total Net Debt to Consolidated EBITDA for the most recently ended Test Period.
+
+"Permitted Acquisition" means any acquisition so long as, on a pro forma basis, the Consolidated Total Net Leverage Ratio shall not be greater than 2.75 to 1.00.
+
+"Unrestricted Cash" means cash of the Loan Parties not subject to any Lien.
+
+ARTICLE VII NEGATIVE COVENANTS
+
+Section 7.11 Financial Covenants. (a) Maximum Consolidated Total Net Leverage Ratio. The Borrower shall not permit the Consolidated Total Net Leverage Ratio as of the last day of any fiscal quarter to be greater than 3.50 to 1.00.

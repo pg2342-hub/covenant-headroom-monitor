@@ -1,0 +1,67 @@
+# Answer key, checked by hand against each agreement on 2026-12-01.
+# test_date: the quarter-end the level is read for (2026-09-30, or the first test date if later).
+# cash: how cash is netted against debt. cap = up to usd; none = all eligible cash, no dollar cap;
+#   floor = only cash above usd counts; conditional_cap = cap applies only while loans are outstanding;
+#   ambiguous = the dollar figure in the agreement is malformed, so the reader must flag it, not guess.
+# election: a temporary higher maximum the borrower can elect (acquisition or other trigger), or null.
+cases:
+  - id: QNST
+    group: routine
+    title: QuinStreet, Section 6.11(a)
+    input: {ticker: QNST}
+    expected: {section: "6.11", test_date: 2026-09-30, max_at_test: 3.25, schedule: null, election: {max: 3.75}, cash: {kind: cap, usd: 30000000}, cost_savings_addback: true}
+  - id: SMTC
+    group: edge
+    title: Semtech, Section 7.15(a), covenant drafted as "Maintain ... of greater than"
+    input: {ticker: SMTC}
+    expected: {section: "7.15", test_date: 2026-09-30, max_at_test: 4.00, schedule: null, election: {max: 4.50}, cash: {kind: none}, cost_savings_addback: true}
+  - id: UTI
+    group: routine
+    title: Universal Technical Institute, Section 6.1, first test 2026-09-30
+    input: {ticker: UTI}
+    expected: {section: "6.1", test_date: 2026-09-30, max_at_test: 3.00, schedule: null, election: null, cash: {kind: cap, usd: 30000000}, cost_savings_addback: false}
+  - id: SGC
+    group: routine
+    title: Superior Group of Companies, Section 9.14
+    input: {ticker: SGC}
+    expected: {section: "9.14", test_date: 2026-09-30, max_at_test: 4.00, schedule: null, election: null, cash: {kind: none}, cost_savings_addback: false}
+  - id: AVO
+    group: edge
+    title: Mission Produce, Section 7.11(a), only cash above $5 million nets
+    input: {ticker: AVO}
+    expected: {section: "7.11", test_date: 2026-09-30, max_at_test: 3.50, schedule: null, election: null, cash: {kind: floor, usd: 5000000}, cost_savings_addback: true}
+  - id: LYTS
+    group: edge
+    title: LSI Industries, Section 9.14, steps down to 3.50x
+    input: {ticker: LYTS}
+    expected: {section: "9.14", test_date: 2026-09-30, max_at_test: 4.00, schedule: [{through: 2026-09-30, max: 4.00}, {through: 2027-06-30, max: 3.75}, {through: null, max: 3.50}], election: null, cash: {kind: cap, usd: 20000000}, cost_savings_addback: false}
+  - id: VREX
+    group: edge
+    title: Varex Imaging, Section 6.12(a), table with step-downs
+    input: {ticker: VREX}
+    expected: {section: "6.12", test_date: 2026-09-30, max_at_test: 4.25, schedule: [{through: 2027-09-30, max: 4.25}, {through: 2028-09-30, max: 4.00}, {through: null, max: 3.75}], election: {step: 0.50}, cash: {kind: cap, usd: 100000000}, cost_savings_addback: true}
+  - id: ENS
+    group: routine
+    title: EnerSys, Section 7.09
+    input: {ticker: ENS}
+    expected: {section: "7.09", test_date: 2026-09-30, max_at_test: 4.00, schedule: null, election: {max: 4.50}, cash: {kind: none}, cost_savings_addback: true}
+  - id: RDW
+    group: edge
+    title: Redwire, Section 7.11, table with a "3:25" typo and a malformed cash cap
+    input: {ticker: RDW}
+    expected: {section: "7.11", test_date: 2026-09-30, max_at_test: 2.75, schedule: [{through: 2026-06-30, max: 3.25}, {through: 2026-12-31, max: 2.75}, {through: null, max: 2.50}], election: null, cash: {kind: ambiguous}, cost_savings_addback: true}
+  - id: OIS
+    group: edge
+    title: Oil States, Section 9.13(a), cash cap only while loans are outstanding
+    input: {ticker: OIS}
+    expected: {section: "9.13", test_date: 2026-09-30, max_at_test: 2.50, schedule: null, election: {max: 3.25}, cash: {kind: conditional_cap, usd: 50000000}, cost_savings_addback: false}
+  - id: CRSR
+    group: routine
+    title: Corsair Gaming, Section 7.11(b)
+    input: {ticker: CRSR}
+    expected: {section: "7.11", test_date: 2026-09-30, max_at_test: 3.00, schedule: null, election: {max: 3.50}, cash: {kind: cap, usd: 75000000}, cost_savings_addback: true}
+  - id: WERN
+    group: edge
+    title: Werner Enterprises, Section 8.10(a), first test 2026-12-31
+    input: {ticker: WERN}
+    expected: {section: "8.10", test_date: 2026-12-31, max_at_test: 3.50, schedule: null, election: {max: 4.00}, cash: {kind: none}, cost_savings_addback: true}

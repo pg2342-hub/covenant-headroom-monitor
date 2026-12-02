@@ -1,0 +1,15 @@
+# Public borrowers whose credit agreements are filed on SEC EDGAR.
+# They stand in for the private middle-market borrowers a BDC holds, whose agreements are not public.
+borrowers:
+  - {ticker: QNST, name: QuinStreet, cik: 1117297, accession: 0000950103-26-000053, file: dp239503_ex1001.htm, filed: 2026-01-02}
+  - {ticker: SMTC, name: Semtech, cik: 88941, accession: 0000088941-26-000022, file: exhibit101creditagreement.htm, filed: 2026-07-06}
+  - {ticker: UTI, name: Universal Technical Institute, cik: 1261654, accession: 0001193125-26-354799, file: d404364dex101.htm, filed: 2026-08-18}
+  - {ticker: SGC, name: Superior Group of Companies, cik: 95574, accession: 0001437749-26-026859, file: ex_1002549.htm, filed: 2026-08-11}
+  - {ticker: AVO, name: Mission Produce, cik: 1802974, accession: 0001193125-26-138164, file: d278137dex101.htm, filed: 2026-04-01}
+  - {ticker: LYTS, name: LSI Industries, cik: 763532, accession: 0001437749-26-009635, file: ex_936252.htm, filed: 2026-03-24}
+  - {ticker: VREX, name: Varex Imaging, cik: 1681622, accession: 0001681622-26-000035, file: exhibit101-creditandguaran.htm, filed: 2026-03-16}
+  - {ticker: ENS, name: EnerSys, cik: 1289308, accession: 0001193125-25-218005, file: d948910dex101.htm, filed: 2025-09-25}
+  - {ticker: RDW, name: Redwire, cik: 1819810, accession: 0001819810-26-000017, file: exhibit101amendedandrestat.htm, filed: 2026-02-25}
+  - {ticker: OIS, name: Oil States International, cik: 1121484, accession: 0001121484-26-000002, file: ois_20260128x101.htm, filed: 2026-01-28}
+  - {ticker: CRSR, name: Corsair Gaming, cik: 1743759, accession: 0000950170-25-092527, file: crsr-ex10_1.htm, filed: 2025-07-02}
+  - {ticker: WERN, name: Werner Enterprises, cik: 793074, accession: 0000793074-26-000159, file: wern-20261005ex101.htm, filed: 2026-10-08}
