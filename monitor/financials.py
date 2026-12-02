@@ -16,9 +16,11 @@ FLOW_TAGS = {
     "operating_income": ["OperatingIncomeLoss"],
     "d_and_a": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
                 "DepreciationAmortizationAndAccretionNet", "DepreciationAmortizationAndOther",
-                "CostDepreciationAmortizationAndDepletion"],
+                "CostDepreciationAmortizationAndDepletion", "OtherDepreciationAndAmortization"],
     "stock_comp": ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"],
-    "impairment": ["AssetImpairmentCharges", "GoodwillAndIntangibleAssetImpairment", "GoodwillImpairmentLoss",
+    # Impairment and restructuring charges, which covenant EBITDA definitions add back. Combined tags first.
+    "impairment": ["RestructuringSettlementAndImpairmentProvisions", "RestructuringCostsAndAssetImpairmentCharges",
+                   "AssetImpairmentCharges", "GoodwillAndIntangibleAssetImpairment", "GoodwillImpairmentLoss",
                    "ImpairmentOfLongLivedAssetsHeldForUse", "ImpairmentOfIntangibleAssetsExcludingGoodwill"],
 }
 # Used only for quarters the main tags miss: pre-tax income plus interest, depreciation plus amortization.
