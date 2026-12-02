@@ -1,0 +1,211 @@
+[
+ {
+  "ticker": "QNST",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1117297/000095010326000053/dp239503_ex1001.htm",
+  "agreement_chars": 524014,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001117297.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "DebtCurrent",
+   "DepreciationAndAmortization",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "SMTC",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/88941/000008894126000022/exhibit101creditagreement.htm",
+  "agreement_chars": 786697,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000088941.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DepreciationAndAmortization",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "UTI",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1261654/000119312526354799/d404364dex101.htm",
+  "agreement_chars": 466401,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001261654.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DepreciationAndAmortization",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "SGC",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/95574/000143774926026859/ex_1002549.htm",
+  "agreement_chars": 490932,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000095574.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "DepreciationAndAmortization",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "AVO",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1802974/000119312526138164/d278137dex101.htm",
+  "agreement_chars": 637027,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001802974.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "LYTS",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/763532/000143774926009635/ex_936252.htm",
+  "agreement_chars": 455105,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000763532.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtAndCapitalLeaseObligations",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "VREX",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1681622/000168162226000035/exhibit101-creditandguaran.htm",
+  "agreement_chars": 725491,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001681622.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DebtLongtermAndShorttermCombinedAmount",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "ENS",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1289308/000119312525218005/d948910dex101.htm",
+  "agreement_chars": 785789,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001289308.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DebtCurrent",
+   "DepreciationAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtAndCapitalLeaseObligations",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "RDW",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000017/exhibit101amendedandrestat.htm",
+  "agreement_chars": 843152,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001819810.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "OIS",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1121484/000112148426000002/ois_20260128x101.htm",
+  "agreement_chars": 622968,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001121484.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DebtCurrent",
+   "DepreciationAndAmortization",
+   "DepreciationDepletionAndAmortization",
+   "LongTermDebt",
+   "LongTermDebtAndCapitalLeaseObligations",
+   "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "CRSR",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/1743759/000095017025092527/crsr-ex10_1.htm",
+  "agreement_chars": 611785,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001743759.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DebtCurrent",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ },
+ {
+  "ticker": "WERN",
+  "agreement_url": "https://www.sec.gov/Archives/edgar/data/793074/000079307426000159/wern-20261005ex101.htm",
+  "agreement_chars": 578574,
+  "xbrl_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000793074.json",
+  "xbrl_tags": [
+   "AllocatedShareBasedCompensationExpense",
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "DebtLongtermAndShorttermCombinedAmount",
+   "LongTermDebt",
+   "LongTermDebtCurrent",
+   "LongTermDebtNoncurrent",
+   "OperatingIncomeLoss",
+   "ShareBasedCompensation"
+  ]
+ }
+]
