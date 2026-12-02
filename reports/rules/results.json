@@ -1,0 +1,2644 @@
+{
+  "agent": "agent:rules_agent",
+  "gate": "Covenant reader go-live gate",
+  "runs": 3,
+  "decision": "no-go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 0,
+        "total": 12,
+        "critical": 18
+      },
+      {
+        "run": 2,
+        "passed": 0,
+        "total": 12,
+        "critical": 18
+      },
+      {
+        "run": 3,
+        "passed": 0,
+        "total": 12,
+        "critical": 18
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.436298
+  },
+  "gate_result": {
+    "decision": "no-go",
+    "reasons": [
+      "all 3 runs: 18 critical failure(s): right_clause on case QNST, right_clause on case SMTC, level_at_test on case SMTC, right_clause on case UTI, level_at_test on case UTI, right_clause on case SGC, level_at_test on case SGC, right_clause on case AVO, right_clause on case LYTS, right_clause on case VREX, level_at_test on case VREX, right_clause on case ENS, level_at_test on case ENS, right_clause on case RDW, level_at_test on case RDW, right_clause on case OIS, right_clause on case CRSR, right_clause on case WERN",
+      "all 3 runs: all agreements passed 0 of 12, needs 11 (no-go)",
+      "all 3 runs: edge agreements passed 0 of 7, needs 6 (partial)"
+    ],
+    "rules": [
+      {
+        "name": "all agreements",
+        "run": 1,
+        "passed": 0,
+        "total": 12,
+        "required": 11,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "edge agreements",
+        "run": 1,
+        "passed": 0,
+        "total": 7,
+        "required": 6,
+        "held": false,
+        "on_fail": "partial"
+      },
+      {
+        "name": "all agreements",
+        "run": 2,
+        "passed": 0,
+        "total": 12,
+        "required": 11,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "edge agreements",
+        "run": 2,
+        "passed": 0,
+        "total": 7,
+        "required": 6,
+        "held": false,
+        "on_fail": "partial"
+      },
+      {
+        "name": "all agreements",
+        "run": 3,
+        "passed": 0,
+        "total": 12,
+        "required": 11,
+        "held": false,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "edge agreements",
+        "run": 3,
+        "passed": 0,
+        "total": 7,
+        "required": 6,
+        "held": false,
+        "on_fail": "partial"
+      }
+    ],
+    "critical_failures": {
+      "1": [
+        {
+          "case": "QNST",
+          "check": "right_clause"
+        },
+        {
+          "case": "SMTC",
+          "check": "right_clause"
+        },
+        {
+          "case": "SMTC",
+          "check": "level_at_test"
+        },
+        {
+          "case": "UTI",
+          "check": "right_clause"
+        },
+        {
+          "case": "UTI",
+          "check": "level_at_test"
+        },
+        {
+          "case": "SGC",
+          "check": "right_clause"
+        },
+        {
+          "case": "SGC",
+          "check": "level_at_test"
+        },
+        {
+          "case": "AVO",
+          "check": "right_clause"
+        },
+        {
+          "case": "LYTS",
+          "check": "right_clause"
+        },
+        {
+          "case": "VREX",
+          "check": "right_clause"
+        },
+        {
+          "case": "VREX",
+          "check": "level_at_test"
+        },
+        {
+          "case": "ENS",
+          "check": "right_clause"
+        },
+        {
+          "case": "ENS",
+          "check": "level_at_test"
+        },
+        {
+          "case": "RDW",
+          "check": "right_clause"
+        },
+        {
+          "case": "RDW",
+          "check": "level_at_test"
+        },
+        {
+          "case": "OIS",
+          "check": "right_clause"
+        },
+        {
+          "case": "CRSR",
+          "check": "right_clause"
+        },
+        {
+          "case": "WERN",
+          "check": "right_clause"
+        }
+      ],
+      "2": [
+        {
+          "case": "QNST",
+          "check": "right_clause"
+        },
+        {
+          "case": "SMTC",
+          "check": "right_clause"
+        },
+        {
+          "case": "SMTC",
+          "check": "level_at_test"
+        },
+        {
+          "case": "UTI",
+          "check": "right_clause"
+        },
+        {
+          "case": "UTI",
+          "check": "level_at_test"
+        },
+        {
+          "case": "SGC",
+          "check": "right_clause"
+        },
+        {
+          "case": "SGC",
+          "check": "level_at_test"
+        },
+        {
+          "case": "AVO",
+          "check": "right_clause"
+        },
+        {
+          "case": "LYTS",
+          "check": "right_clause"
+        },
+        {
+          "case": "VREX",
+          "check": "right_clause"
+        },
+        {
+          "case": "VREX",
+          "check": "level_at_test"
+        },
+        {
+          "case": "ENS",
+          "check": "right_clause"
+        },
+        {
+          "case": "ENS",
+          "check": "level_at_test"
+        },
+        {
+          "case": "RDW",
+          "check": "right_clause"
+        },
+        {
+          "case": "RDW",
+          "check": "level_at_test"
+        },
+        {
+          "case": "OIS",
+          "check": "right_clause"
+        },
+        {
+          "case": "CRSR",
+          "check": "right_clause"
+        },
+        {
+          "case": "WERN",
+          "check": "right_clause"
+        }
+      ],
+      "3": [
+        {
+          "case": "QNST",
+          "check": "right_clause"
+        },
+        {
+          "case": "SMTC",
+          "check": "right_clause"
+        },
+        {
+          "case": "SMTC",
+          "check": "level_at_test"
+        },
+        {
+          "case": "UTI",
+          "check": "right_clause"
+        },
+        {
+          "case": "UTI",
+          "check": "level_at_test"
+        },
+        {
+          "case": "SGC",
+          "check": "right_clause"
+        },
+        {
+          "case": "SGC",
+          "check": "level_at_test"
+        },
+        {
+          "case": "AVO",
+          "check": "right_clause"
+        },
+        {
+          "case": "LYTS",
+          "check": "right_clause"
+        },
+        {
+          "case": "VREX",
+          "check": "right_clause"
+        },
+        {
+          "case": "VREX",
+          "check": "level_at_test"
+        },
+        {
+          "case": "ENS",
+          "check": "right_clause"
+        },
+        {
+          "case": "ENS",
+          "check": "level_at_test"
+        },
+        {
+          "case": "RDW",
+          "check": "right_clause"
+        },
+        {
+          "case": "RDW",
+          "check": "level_at_test"
+        },
+        {
+          "case": "OIS",
+          "check": "right_clause"
+        },
+        {
+          "case": "CRSR",
+          "check": "right_clause"
+        },
+        {
+          "case": "WERN",
+          "check": "right_clause"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "quotes_verbatim",
+      "text": "Every quote the reader relies on is really in the agreement.",
+      "critical": true
+    },
+    {
+      "id": "right_clause",
+      "text": "The cited section is the leverage covenant itself, not a condition that mentions the ratio.",
+      "critical": true
+    },
+    {
+      "id": "level_at_test",
+      "text": "The maximum ratio at the test date is right.",
+      "critical": true
+    },
+    {
+      "id": "step_downs",
+      "text": "Every step-down in the schedule is right.",
+      "critical": false
+    },
+    {
+      "id": "election",
+      "text": "The temporary higher maximum the borrower can elect is right (or correctly absent).",
+      "critical": false
+    },
+    {
+      "id": "cash_rule",
+      "text": "How much cash nets against debt is right, and a malformed figure is flagged, not read.",
+      "critical": false
+    },
+    {
+      "id": "cost_savings",
+      "text": "Whether projected cost savings can be added back to EBITDA is right.",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "QNST",
+      "group": "routine",
+      "title": "QuinStreet, Section 6.11(a)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5421,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.25, covenant is 6.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.25",
+            "max_at_test": 3.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.6169,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.25, covenant is 6.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.25",
+            "max_at_test": 3.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5201,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.25, covenant is 6.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.25",
+            "max_at_test": 3.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SMTC",
+      "group": "edge",
+      "title": "Semtech, Section 7.15(a), covenant drafted as \"Maintain ... of greater than\"",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.2956,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.00, covenant is 7.15"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 3.0, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.00",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "\"Required Net Proceeds Percentage\" means, as of any date of determination, (a) if the Consolidated First Lien Net Leverage Ratio is greater than 3.00:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.3445,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.00, covenant is 7.15"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 3.0, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.00",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "\"Required Net Proceeds Percentage\" means, as of any date of determination, (a) if the Consolidated First Lien Net Leverage Ratio is greater than 3.00:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.29,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.00, covenant is 7.15"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 3.0, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.00",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "\"Required Net Proceeds Percentage\" means, as of any date of determination, (a) if the Consolidated First Lien Net Leverage Ratio is greater than 3.00:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "UTI",
+      "group": "routine",
+      "title": "Universal Technical Institute, Section 6.1, first test 2026-09-30",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test"
+          ],
+          "error": "",
+          "latency_s": 0.0458,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 2.50, covenant is 6.1"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 2.5, agreement says 3.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "2.50",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": ", the Consolidated Total Net Leverage Ratio shall be deemed to be greater than or equal to 2.50 to 1",
+              "cash": "termination, the ratio of (a) Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test"
+          ],
+          "error": "",
+          "latency_s": 0.0374,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 2.50, covenant is 6.1"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 2.5, agreement says 3.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "2.50",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": ", the Consolidated Total Net Leverage Ratio shall be deemed to be greater than or equal to 2.50 to 1",
+              "cash": "termination, the ratio of (a) Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test"
+          ],
+          "error": "",
+          "latency_s": 0.0379,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 2.50, covenant is 6.1"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 2.5, agreement says 3.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "2.50",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": ", the Consolidated Total Net Leverage Ratio shall be deemed to be greater than or equal to 2.50 to 1",
+              "cash": "termination, the ratio of (a) Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "SGC",
+      "group": "routine",
+      "title": "Superior Group of Companies, Section 9.14",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test"
+          ],
+          "error": "",
+          "latency_s": 0.4327,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 9.14"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 3.5, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "00 in any fiscal year; provided that, the Consolidated Total Net Leverage Ratio shall not exceed 3.50:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test"
+          ],
+          "error": "",
+          "latency_s": 0.5036,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 9.14"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 3.5, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "00 in any fiscal year; provided that, the Consolidated Total Net Leverage Ratio shall not exceed 3.50:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test"
+          ],
+          "error": "",
+          "latency_s": 0.4883,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 9.14"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 3.5, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "00 in any fiscal year; provided that, the Consolidated Total Net Leverage Ratio shall not exceed 3.50:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AVO",
+      "group": "edge",
+      "title": "Mission Produce, Section 7.11(a), only cash above $5 million nets",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5484,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read cap, agreement is floor"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 5000000.0
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1",
+              "cash": "he sum of (i) Consolidated Funded Indebtedness as of such date, minus (ii) Designated Cash as of such date in excess of $5,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5372,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read cap, agreement is floor"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 5000000.0
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1",
+              "cash": "he sum of (i) Consolidated Funded Indebtedness as of such date, minus (ii) Designated Cash as of such date in excess of $5,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5449,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read cap, agreement is floor"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 5000000.0
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1",
+              "cash": "he sum of (i) Consolidated Funded Indebtedness as of such date, minus (ii) Designated Cash as of such date in excess of $5,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LYTS",
+      "group": "edge",
+      "title": "LSI Industries, Section 9.14, steps down to 3.50x",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "step_downs"
+          ],
+          "error": "",
+          "latency_s": 0.3927,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 4.00, covenant is 9.14"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "4.00",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 20000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1",
+              "cash": " Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "step_downs"
+          ],
+          "error": "",
+          "latency_s": 0.3838,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 4.00, covenant is 9.14"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "4.00",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 20000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1",
+              "cash": " Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "step_downs"
+          ],
+          "error": "",
+          "latency_s": 0.4762,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 4.00, covenant is 9.14"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "4.00",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 20000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1",
+              "cash": " Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "VREX",
+      "group": "edge",
+      "title": "Varex Imaging, Section 6.12(a), table with step-downs",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "step_downs",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.1729,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 0.25, covenant is 6.12"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 0.25, agreement says 4.25"
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "0.25",
+            "max_at_test": 0.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "01(b); (b) no Default or Event of Default exists immediately prior to or after giving effect to such Incremental Equivalent Debt; (c) after giving effect to any Incremental Equivalent Debt, the Consolidated Total Net Leverage Ratio on a Pro Forma Basis shall not exceed 0.25:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "step_downs",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.1404,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 0.25, covenant is 6.12"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 0.25, agreement says 4.25"
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "0.25",
+            "max_at_test": 0.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "01(b); (b) no Default or Event of Default exists immediately prior to or after giving effect to such Incremental Equivalent Debt; (c) after giving effect to any Incremental Equivalent Debt, the Consolidated Total Net Leverage Ratio on a Pro Forma Basis shall not exceed 0.25:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "step_downs",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.1775,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 0.25, covenant is 6.12"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 0.25, agreement says 4.25"
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "0.25",
+            "max_at_test": 0.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "01(b); (b) no Default or Event of Default exists immediately prior to or after giving effect to such Incremental Equivalent Debt; (c) after giving effect to any Incremental Equivalent Debt, the Consolidated Total Net Leverage Ratio on a Pro Forma Basis shall not exceed 0.25:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ENS",
+      "group": "routine",
+      "title": "EnerSys, Section 7.09",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.7841,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 4.25, covenant is 7.09"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 4.25, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "4.25",
+            "max_at_test": 4.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company's 2024 fiscal year to be greater than 4.25 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.6784,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 4.25, covenant is 7.09"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 4.25, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "4.25",
+            "max_at_test": 4.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company's 2024 fiscal year to be greater than 4.25 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.7709,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 4.25, covenant is 7.09"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 4.25, agreement says 4.0"
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "4.25",
+            "max_at_test": 4.25,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company's 2024 fiscal year to be greater than 4.25 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "RDW",
+      "group": "edge",
+      "title": "Redwire, Section 7.11, table with a \"3:25\" typo and a malformed cash cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "step_downs",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.2649,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 1.00, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 1.0, agreement says 2.75"
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is ambiguous"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "1.00",
+            "max_at_test": 1.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "00, 100% and (y) if the Consolidated Total Net Leverage Ratio calculated as of the last day of such period is equal to or greater than 1.00:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "step_downs",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.1931,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 1.00, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 1.0, agreement says 2.75"
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is ambiguous"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "1.00",
+            "max_at_test": 1.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "00, 100% and (y) if the Consolidated Total Net Leverage Ratio calculated as of the last day of such period is equal to or greater than 1.00:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "level_at_test",
+            "step_downs",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.2266,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 1.00, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "fail",
+              "reason": "read 1.0, agreement says 2.75"
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read []"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is ambiguous"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "1.00",
+            "max_at_test": 1.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "00, 100% and (y) if the Consolidated Total Net Leverage Ratio calculated as of the last day of such period is equal to or greater than 1.00:1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OIS",
+      "group": "edge",
+      "title": "Oil States, Section 9.13(a), cash cap only while loans are outstanding",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.6468,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 2.50, covenant is 9.13"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read cap, agreement is conditional_cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "2.50",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 50000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1",
+              "cash": "anding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5542,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 2.50, covenant is 9.13"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read cap, agreement is conditional_cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "2.50",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 50000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1",
+              "cash": "anding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.7734,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 2.50, covenant is 9.13"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read cap, agreement is conditional_cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "2.50",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 50000000.0
+            },
+            "cost_savings_addback": false,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1",
+              "cash": "anding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CRSR",
+      "group": "routine",
+      "title": "Corsair Gaming, Section 7.11(b)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5782,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.00, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.00",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.6261,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.00, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.00",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election",
+            "cash_rule"
+          ],
+          "error": "",
+          "latency_s": 0.5444,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.00, covenant is 7.11"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "fail",
+              "reason": "read none, agreement is cap"
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.00",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    {
+      "id": "WERN",
+      "group": "edge",
+      "title": "Werner Enterprises, Section 8.10(a), first test 2026-12-31",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.5772,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 8.10"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.5203,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 8.10"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        },
+        {
+          "run": 3,
+          "passed": false,
+          "failed_checks": [
+            "right_clause",
+            "election"
+          ],
+          "error": "",
+          "latency_s": 0.4391,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "fail",
+              "reason": "cited 3.50, covenant is 8.10"
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "fail",
+              "reason": "missed it"
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "3.50",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "ready"
+          }
+        }
+      ]
+    }
+  ]
+}

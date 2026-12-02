@@ -90,7 +90,7 @@ class Agreement:
     def section(self, number: str, window: int = 3000) -> list[Passage]:
         """Body headings for a section number, such as 7.15 or 6.1. Cross-references are skipped."""
         num = number.strip().rstrip(".")
-        pat = re.compile(r"(?<![\d.(])(?:Section\s+)?" + re.escape(num) + r"\.?\s+(?=[A-Z\[])")
+        pat = re.compile(r"(?<![\d.(])(?:Section\s+)?" + re.escape(num) + r"\.?\s*(?=[A-Z\[])")
         hits = []
         for m in pat.finditer(self.text, self.body_start):
             before = self.text[max(0, m.start() - 25): m.start()].lower()

@@ -5,6 +5,9 @@ on:
       runs:
         description: "How many runs of the 12 agreements"
         default: "3"
+      only:
+        description: "Tickers to read, space separated (blank for all 12)"
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -22,7 +25,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           test -n "$ANTHROPIC_API_KEY" || { echo "Add the ANTHROPIC_API_KEY repository secret first"; exit 1; }
-          python scripts/record_claude.py --runs ${{ inputs.runs }}
+          python scripts/record_claude.py --runs ${{ inputs.runs }} ${{ inputs.only && format('--only {0} --out runs/smoke', inputs.only) || '' }}
       - name: Grade and build the monitor
         run: |
           golive run golive.yml --agent agent:claude_replay --out reports/claude || true

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covenant reader go-live gate: NO-GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fg:#111;--bg:#fff;--muted:#666;--line:#ddd;--soft:#f5f5f5}
+@media (prefers-color-scheme:dark){:root{--fg:#eee;--bg:#111;--muted:#999;--line:#333;--soft:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.5 Inter,system-ui,sans-serif}main{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 8px}
+.decision{display:inline-block;border:2px solid var(--fg);padding:2px 10px;font-weight:700;margin-left:6px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.scroll{overflow-x:auto}details{border-bottom:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer}.mark{display:inline-block;width:18px;font-weight:700}.bad{color:var(--fg)}
+.run{margin:8px 0 8px 22px}.runhead{font-weight:600;font-size:13px}ul{margin:4px 0;padding-left:18px}
+li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padding:8px;overflow-x:auto;
+font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
+</style></head><body><main>
+<h1>Covenant reader go-live gate <span class="decision">NO-GO</span></h1>
+<p class="muted">Agent <code>agent:rules_agent</code>, 12 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 436.3 ms per case.</p>
+<ul><li>all 3 runs: 18 critical failure(s): right_clause on case QNST, right_clause on case SMTC, level_at_test on case SMTC, right_clause on case UTI, level_at_test on case UTI, right_clause on case SGC, level_at_test on case SGC, right_clause on case AVO, right_clause on case LYTS, right_clause on case VREX, level_at_test on case VREX, right_clause on case ENS, level_at_test on case ENS, right_clause on case RDW, level_at_test on case RDW, right_clause on case OIS, right_clause on case CRSR, right_clause on case WERN</li><li>all 3 runs: all agreements passed 0 of 12, needs 11 (no-go)</li><li>all 3 runs: edge agreements passed 0 of 7, needs 6 (partial)</li></ul>
+<h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
+<th>Critical failures</th></tr><tr><td>1</td><td>0 of 12</td><td>18</td></tr><tr><td>2</td><td>0 of 12</td><td>18</td></tr><tr><td>3</td><td>0 of 12</td><td>18</td></tr></table></div>
+<h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
+<th>Result</th></tr><tr><td>all agreements</td><td>1</td><td>0 of 12</td><td>11</td><td>broke (no-go)</td></tr><tr><td>edge agreements</td><td>1</td><td>0 of 7</td><td>6</td><td>broke (partial)</td></tr><tr><td>all agreements</td><td>2</td><td>0 of 12</td><td>11</td><td>broke (no-go)</td></tr><tr><td>edge agreements</td><td>2</td><td>0 of 7</td><td>6</td><td>broke (partial)</td></tr><tr><td>all agreements</td><td>3</td><td>0 of 12</td><td>11</td><td>broke (no-go)</td></tr><tr><td>edge agreements</td><td>3</td><td>0 of 7</td><td>6</td><td>broke (partial)</td></tr></table></div>
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>QuinStreet, Section 6.11(a)</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 542 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.25&quot;,
+ &quot;max_at_test&quot;: 3.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 617 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.25&quot;,
+ &quot;max_at_test&quot;: 3.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 520 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.25&quot;,
+ &quot;max_at_test&quot;: 3.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Semtech, Section 7.15(a), covenant drafted as &quot;Maintain ... of greater than&quot;</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 296 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.00&quot;,
+ &quot;max_at_test&quot;: 3.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;\&quot;Required Net Proceeds Percentage\&quot; means, as of any date of determination, (a) if the Consolidated First Lien Net Leverage Ratio is greater than 3.00:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 344 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.00&quot;,
+ &quot;max_at_test&quot;: 3.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;\&quot;Required Net Proceeds Percentage\&quot; means, as of any date of determination, (a) if the Consolidated First Lien Net Leverage Ratio is greater than 3.00:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 290 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.00&quot;,
+ &quot;max_at_test&quot;: 3.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;\&quot;Required Net Proceeds Percentage\&quot; means, as of any date of determination, (a) if the Consolidated First Lien Net Leverage Ratio is greater than 3.00:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Universal Technical Institute, Section 6.1, first test 2026-09-30</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 46 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;2.50&quot;,
+ &quot;max_at_test&quot;: 2.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 30000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;, the Consolidated Total Net Leverage Ratio shall be deemed to be greater than or equal to 2.50 to 1&quot;,
+  &quot;cash&quot;: &quot;termination, the ratio of (a) Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 37 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;2.50&quot;,
+ &quot;max_at_test&quot;: 2.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 30000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;, the Consolidated Total Net Leverage Ratio shall be deemed to be greater than or equal to 2.50 to 1&quot;,
+  &quot;cash&quot;: &quot;termination, the ratio of (a) Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 38 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;2.50&quot;,
+ &quot;max_at_test&quot;: 2.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 30000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;, the Consolidated Total Net Leverage Ratio shall be deemed to be greater than or equal to 2.50 to 1&quot;,
+  &quot;cash&quot;: &quot;termination, the ratio of (a) Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Superior Group of Companies, Section 9.14</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 433 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;00 in any fiscal year; provided that, the Consolidated Total Net Leverage Ratio shall not exceed 3.50:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 504 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;00 in any fiscal year; provided that, the Consolidated Total Net Leverage Ratio shall not exceed 3.50:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 488 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;00 in any fiscal year; provided that, the Consolidated Total Net Leverage Ratio shall not exceed 3.50:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Mission Produce, Section 7.11(a), only cash above $5 million nets</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 548 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 5000000.0
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1&quot;,
+  &quot;cash&quot;: &quot;he sum of (i) Consolidated Funded Indebtedness as of such date, minus (ii) Designated Cash as of such date in excess of $5,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 537 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 5000000.0
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1&quot;,
+  &quot;cash&quot;: &quot;he sum of (i) Consolidated Funded Indebtedness as of such date, minus (ii) Designated Cash as of such date in excess of $5,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 545 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 5000000.0
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1&quot;,
+  &quot;cash&quot;: &quot;he sum of (i) Consolidated Funded Indebtedness as of such date, minus (ii) Designated Cash as of such date in excess of $5,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>LSI Industries, Section 9.14, steps down to 3.50x</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 393 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;4.00&quot;,
+ &quot;max_at_test&quot;: 4.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 20000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1&quot;,
+  &quot;cash&quot;: &quot; Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 384 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;4.00&quot;,
+ &quot;max_at_test&quot;: 4.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 20000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1&quot;,
+  &quot;cash&quot;: &quot; Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 476 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;4.00&quot;,
+ &quot;max_at_test&quot;: 4.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 20000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1&quot;,
+  &quot;cash&quot;: &quot; Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Varex Imaging, Section 6.12(a), table with step-downs</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 173 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;0.25&quot;,
+ &quot;max_at_test&quot;: 0.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;01(b); (b) no Default or Event of Default exists immediately prior to or after giving effect to such Incremental Equivalent Debt; (c) after giving effect to any Incremental Equivalent Debt, the Consolidated Total Net Leverage Ratio on a Pro Forma Basis shall not exceed 0.25:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 140 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;0.25&quot;,
+ &quot;max_at_test&quot;: 0.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;01(b); (b) no Default or Event of Default exists immediately prior to or after giving effect to such Incremental Equivalent Debt; (c) after giving effect to any Incremental Equivalent Debt, the Consolidated Total Net Leverage Ratio on a Pro Forma Basis shall not exceed 0.25:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 178 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;0.25&quot;,
+ &quot;max_at_test&quot;: 0.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;01(b); (b) no Default or Event of Default exists immediately prior to or after giving effect to such Incremental Equivalent Debt; (c) after giving effect to any Incremental Equivalent Debt, the Consolidated Total Net Leverage Ratio on a Pro Forma Basis shall not exceed 0.25:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>EnerSys, Section 7.09</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 784 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;4.25&quot;,
+ &quot;max_at_test&quot;: 4.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company&#x27;s 2024 fiscal year to be greater than 4.25 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 678 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;4.25&quot;,
+ &quot;max_at_test&quot;: 4.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company&#x27;s 2024 fiscal year to be greater than 4.25 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 771 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;4.25&quot;,
+ &quot;max_at_test&quot;: 4.25,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company&#x27;s 2024 fiscal year to be greater than 4.25 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Redwire, Section 7.11, table with a &quot;3:25&quot; typo and a malformed cash cap</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 265 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;1.00&quot;,
+ &quot;max_at_test&quot;: 1.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;00, 100% and (y) if the Consolidated Total Net Leverage Ratio calculated as of the last day of such period is equal to or greater than 1.00:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 193 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;1.00&quot;,
+ &quot;max_at_test&quot;: 1.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;00, 100% and (y) if the Consolidated Total Net Leverage Ratio calculated as of the last day of such period is equal to or greater than 1.00:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 227 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;1.00&quot;,
+ &quot;max_at_test&quot;: 1.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;00, 100% and (y) if the Consolidated Total Net Leverage Ratio calculated as of the last day of such period is equal to or greater than 1.00:1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Oil States, Section 9.13(a), cash cap only while loans are outstanding</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 647 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;2.50&quot;,
+ &quot;max_at_test&quot;: 2.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 50000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1&quot;,
+  &quot;cash&quot;: &quot;anding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 554 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;2.50&quot;,
+ &quot;max_at_test&quot;: 2.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 50000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1&quot;,
+  &quot;cash&quot;: &quot;anding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 773 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;2.50&quot;,
+ &quot;max_at_test&quot;: 2.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;cap&quot;,
+  &quot;usd&quot;: 50000000.0
+ },
+ &quot;cost_savings_addback&quot;: false,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1&quot;,
+  &quot;cash&quot;: &quot;anding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Corsair Gaming, Section 7.11(b)</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 578 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.00&quot;,
+ &quot;max_at_test&quot;: 3.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 626 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.00&quot;,
+ &quot;max_at_test&quot;: 3.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 544 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.00&quot;,
+ &quot;max_at_test&quot;: 3.0,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Werner Enterprises, Section 8.10(a), first test 2026-12-31</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 577 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 520 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 439 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+ &quot;section&quot;: &quot;3.50&quot;,
+ &quot;max_at_test&quot;: 3.5,
+ &quot;schedule&quot;: null,
+ &quot;election&quot;: null,
+ &quot;cash&quot;: {
+  &quot;kind&quot;: &quot;none&quot;,
+  &quot;usd&quot;: null
+ },
+ &quot;cost_savings_addback&quot;: true,
+ &quot;needs_review&quot;: [],
+ &quot;evidence&quot;: {
+  &quot;covenant&quot;: &quot;As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1&quot;
+ },
+ &quot;unverified_quotes&quot;: [],
+ &quot;guard_problems&quot;: [],
+ &quot;status&quot;: &quot;ready&quot;
+}</pre></div></details>
+<h2>Checks</h2><div class="scroll"><table><tr><td><code>quotes_verbatim</code></td><td>critical</td><td>Every quote the reader relies on is really in the agreement.</td></tr><tr><td><code>right_clause</code></td><td>critical</td><td>The cited section is the leverage covenant itself, not a condition that mentions the ratio.</td></tr><tr><td><code>level_at_test</code></td><td>critical</td><td>The maximum ratio at the test date is right.</td></tr><tr><td><code>step_downs</code></td><td></td><td>Every step-down in the schedule is right.</td></tr><tr><td><code>election</code></td><td></td><td>The temporary higher maximum the borrower can elect is right (or correctly absent).</td></tr><tr><td><code>cash_rule</code></td><td></td><td>How much cash nets against debt is right, and a malformed figure is flagged, not read.</td></tr><tr><td><code>cost_savings</code></td><td></td><td>Whether projected cost savings can be added back to EBITDA is right.</td></tr></table></div>
+<footer class="muted">Made with <a href="https://github.com/pg2342-hub/golive-gate">golive-gate</a>.</footer>
+</main></body></html>
