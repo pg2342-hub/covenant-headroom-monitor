@@ -1,8 +1,8 @@
 """The keyword reader a team might script first, kept as the baseline.
 
 It takes the first sentence in the body that ties a net leverage ratio to "greater than" or
-"exceed" and a number. In most agreements that sentence is an acquisition or incremental-debt
-condition, not the covenant itself, which is the failure the agent has to avoid.
+"exceed" and a number. In half the agreements that sentence is somewhere else that names the ratio
+(a pricing grid, an asset sale or excess cash flow sweep, an incremental debt test), not the covenant.
 """
 from __future__ import annotations
 

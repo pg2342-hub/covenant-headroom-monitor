@@ -36,6 +36,13 @@ def apply(doc: Agreement, proposal: dict) -> dict:
     for k in unverified:
         problems.append(f"quote for {k} is not in the agreement")
     out["unverified_quotes"] = unverified
+    # A term whose quote is not in the agreement is dropped, not just flagged: nothing downstream may use it.
+    if "covenant" in unverified:
+        out["max_at_test"], out["schedule"] = None, None
+    if "cash" in unverified:
+        out["cash"] = {"kind": "ambiguous", "usd": None}
+    if "election" in unverified:
+        out["election"] = None
 
     cov = ev.get("covenant") or ""
     m = out.get("max_at_test")

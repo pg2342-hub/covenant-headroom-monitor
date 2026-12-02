@@ -166,12 +166,12 @@ details td.src{font:400 11px/1.4 var(--mono);color:var(--ink-2);word-break:break
 <div class="layout">
 <div class="content">
   <h2 id="why">Why it matters</h2>
-  <p class="point">A covenant monitor is only as good as its reading of the agreement. Most agreements name the leverage ratio in a dozen places: acquisition conditions, incremental debt tests, pricing grids. <b>Read the wrong one and every headroom number downstream is wrong, with no error to show for it.</b> Switch the board above to keyword search to see that happen. Here Claude finds the covenant itself, and code refuses any term whose quote is not in the agreement.</p>
+  <p class="point">A covenant monitor is only as good as its reading of the agreement. Most agreements name the leverage ratio in a dozen places: acquisition conditions, incremental debt tests, pricing grids. <b>Read the wrong one and every headroom number downstream is wrong, with no error to show for it.</b> Switch the board above to keyword search to see that happen. Here Claude finds the covenant itself, and code drops any term whose quote is not in the agreement before it reaches the math.</p>
 
   <h2 id="ladder">Leverage against each covenant</h2>
   <div class="ladder"><svg id="lad" role="img" aria-label="Proxy leverage and covenant maximum for each borrower, in turns of EBITDA"></svg>
   <div class="lkey"><span><i></i>Proxy net leverage, latest quarter</span><span><i class="ov"></i>Above the covenant level</span><span><i class="mx"></i>Covenant maximum on that date</span></div></div>
-  <p class="note">Drawn to scale from 0 to 5 turns. Rows with negative EBITDA have no leverage figure: the agreement's own add-backs decide those.</p>
+  <p class="note">Drawn to scale from 0 to 5 turns. Rows with negative EBITDA have no leverage figure: the agreement's own add-backs decide those. A bar past the covenant line is a question, not a breach: Mission Produce's debt rose 237% in an acquisition quarter, and the proxy leaves out the acquired business.</p>
 
   <h2 id="eval">Reading the agreements: same 12 agreements, same gate</h2>
   <section class="verdict" aria-labelledby="eval-h" style="margin-top:0">
@@ -195,7 +195,7 @@ details td.src{font:400 11px/1.4 var(--mono);color:var(--ink-2);word-break:break
 
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#board-h">Headroom board</a><a href="#why">Why it matters</a><a href="#ladder">Leverage against each covenant</a><a href="#eval">Reading the agreements</a><a href="#how">How it works</a><a href="#limits">What it does not do</a></nav>
-  <div><h3>Data</h3><p>All public. Credit agreements are exhibits filed on SEC EDGAR; financials are SEC XBRL company facts. The answer key was written by hand from each agreement. Claude's readings are three recorded runs (<span id="cost"></span>). EBITDA is a proxy, not covenant EBITDA. Nothing is invented.</p></div>
+  <div><h3>Data</h3><p>All public. Credit agreements are exhibits filed on SEC EDGAR; financials are SEC XBRL company facts. The answer key was written by hand from each agreement; the 12 are a development set, not a held-out test. Claude's readings are three recorded runs (<span id="cost"></span>). EBITDA is a proxy, not covenant EBITDA. Nothing is invented.</p></div>
   <div><h3>Run it yourself</h3><p>Python 3.12. Replays the recorded runs offline.</p><pre>pip install -r requirements.txt
 python -m pytest -q tests
 golive run golive.yml \

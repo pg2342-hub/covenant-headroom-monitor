@@ -91,7 +91,7 @@
   "recency": 1,
   "flags": [
    "debt up 237% this quarter: check pro forma EBITDA for an acquisition",
-   "proxy leverage above the covenant level: check the compliance certificate",
+   "proxy leverage above the covenant level, but the proxy leaves out the acquired business: check the compliance certificate",
    "headroom down more than half a turn from last quarter"
   ]
  },
@@ -325,7 +325,7 @@
   "recency": 3,
   "flags": [
    "debt up 834% this quarter: check pro forma EBITDA for an acquisition",
-   "proxy leverage above the covenant level: check the compliance certificate",
+   "proxy leverage above the covenant level, but the proxy leaves out the acquired business: check the compliance certificate",
    "headroom down more than half a turn from last quarter"
   ]
  },

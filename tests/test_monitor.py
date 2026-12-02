@@ -44,6 +44,7 @@ def test_guard_rejects_invented_quote_and_wrong_level(syn):
          "evidence": {"covenant": "shall not exceed 4.00 to 1.00", "cash": "Unrestricted Cash"}}
     out = guard.apply(syn, p)
     assert out["unverified_quotes"] == ["covenant"]
+    assert out["max_at_test"] is None  # dropped, so the headroom SQL never uses it
     assert out["status"] == "review"
 
 

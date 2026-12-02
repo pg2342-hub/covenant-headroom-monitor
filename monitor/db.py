@@ -100,7 +100,8 @@ SELECT *,
        list_filter([
          CASE WHEN ebitda_proxy <= 0 THEN 'EBITDA proxy is negative: covenant EBITDA add-backs decide this one' END,
          CASE WHEN debt_change > 0.5 THEN 'debt up ' || CAST(ROUND(debt_change * 100) AS INTEGER) || '% this quarter: check pro forma EBITDA for an acquisition' END,
-         CASE WHEN headroom_x < 0 THEN 'proxy leverage above the covenant level: check the compliance certificate' END,
+         CASE WHEN headroom_x < 0 AND COALESCE(debt_change, 0) > 0.5 THEN 'proxy leverage above the covenant level, but the proxy leaves out the acquired business: check the compliance certificate' END,
+         CASE WHEN headroom_x < 0 AND COALESCE(debt_change, 0) <= 0.5 THEN 'proxy leverage above the covenant level: check the compliance certificate' END,
          CASE WHEN headroom_x >= 0 AND headroom_x < 0.5 THEN 'under half a turn of headroom' END,
          CASE WHEN headroom_change < -0.5 THEN 'headroom down more than half a turn from last quarter' END
        ], lambda x: x IS NOT NULL) AS flags
