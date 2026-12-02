@@ -9,29 +9,29 @@
         "run": 1,
         "passed": 0,
         "total": 12,
-        "critical": 18
+        "critical": 11
       },
       {
         "run": 2,
         "passed": 0,
         "total": 12,
-        "critical": 18
+        "critical": 11
       },
       {
         "run": 3,
         "passed": 0,
         "total": 12,
-        "critical": 18
+        "critical": 11
       }
     ],
     "total_cost_usd": 0.0,
     "total_judge_cost_usd": 0.0,
-    "mean_latency_s": 0.578826
+    "mean_latency_s": 0.428708
   },
   "gate_result": {
     "decision": "no-go",
     "reasons": [
-      "all 3 runs: 18 critical failure(s): right_clause on case QNST, right_clause on case SMTC, level_at_test on case SMTC, right_clause on case UTI, level_at_test on case UTI, right_clause on case SGC, level_at_test on case SGC, right_clause on case AVO, right_clause on case LYTS, right_clause on case VREX, level_at_test on case VREX, right_clause on case ENS, level_at_test on case ENS, right_clause on case RDW, level_at_test on case RDW, right_clause on case OIS, right_clause on case CRSR, right_clause on case WERN",
+      "all 3 runs: 11 critical failure(s): right_clause on case SMTC, level_at_test on case SMTC, right_clause on case UTI, level_at_test on case UTI, right_clause on case SGC, level_at_test on case SGC, right_clause on case VREX, level_at_test on case VREX, level_at_test on case ENS, right_clause on case RDW, level_at_test on case RDW",
       "all 3 runs: all agreements passed 0 of 12, needs 11 (no-go)",
       "all 3 runs: edge agreements passed 0 of 7, needs 6 (partial)"
     ],
@@ -94,10 +94,6 @@
     "critical_failures": {
       "1": [
         {
-          "case": "QNST",
-          "check": "right_clause"
-        },
-        {
           "case": "SMTC",
           "check": "right_clause"
         },
@@ -122,24 +118,12 @@
           "check": "level_at_test"
         },
         {
-          "case": "AVO",
-          "check": "right_clause"
-        },
-        {
-          "case": "LYTS",
-          "check": "right_clause"
-        },
-        {
           "case": "VREX",
           "check": "right_clause"
         },
         {
           "case": "VREX",
           "check": "level_at_test"
-        },
-        {
-          "case": "ENS",
-          "check": "right_clause"
         },
         {
           "case": "ENS",
@@ -152,26 +136,10 @@
         {
           "case": "RDW",
           "check": "level_at_test"
-        },
-        {
-          "case": "OIS",
-          "check": "right_clause"
-        },
-        {
-          "case": "CRSR",
-          "check": "right_clause"
-        },
-        {
-          "case": "WERN",
-          "check": "right_clause"
         }
       ],
       "2": [
         {
-          "case": "QNST",
-          "check": "right_clause"
-        },
-        {
           "case": "SMTC",
           "check": "right_clause"
         },
@@ -196,24 +164,12 @@
           "check": "level_at_test"
         },
         {
-          "case": "AVO",
-          "check": "right_clause"
-        },
-        {
-          "case": "LYTS",
-          "check": "right_clause"
-        },
-        {
           "case": "VREX",
           "check": "right_clause"
         },
         {
           "case": "VREX",
           "check": "level_at_test"
-        },
-        {
-          "case": "ENS",
-          "check": "right_clause"
         },
         {
           "case": "ENS",
@@ -226,26 +182,10 @@
         {
           "case": "RDW",
           "check": "level_at_test"
-        },
-        {
-          "case": "OIS",
-          "check": "right_clause"
-        },
-        {
-          "case": "CRSR",
-          "check": "right_clause"
-        },
-        {
-          "case": "WERN",
-          "check": "right_clause"
         }
       ],
       "3": [
         {
-          "case": "QNST",
-          "check": "right_clause"
-        },
-        {
           "case": "SMTC",
           "check": "right_clause"
         },
@@ -270,24 +210,12 @@
           "check": "level_at_test"
         },
         {
-          "case": "AVO",
-          "check": "right_clause"
-        },
-        {
-          "case": "LYTS",
-          "check": "right_clause"
-        },
-        {
           "case": "VREX",
           "check": "right_clause"
         },
         {
           "case": "VREX",
           "check": "level_at_test"
-        },
-        {
-          "case": "ENS",
-          "check": "right_clause"
         },
         {
           "case": "ENS",
@@ -300,18 +228,6 @@
         {
           "case": "RDW",
           "check": "level_at_test"
-        },
-        {
-          "case": "OIS",
-          "check": "right_clause"
-        },
-        {
-          "case": "CRSR",
-          "check": "right_clause"
-        },
-        {
-          "case": "WERN",
-          "check": "right_clause"
         }
       ]
     }
@@ -363,12 +279,11 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.7094,
+          "latency_s": 0.4662,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -377,8 +292,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.25, covenant is 6.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -402,7 +317,7 @@
             }
           },
           "output": {
-            "section": "3.25",
+            "section": "6.11",
             "max_at_test": 3.25,
             "schedule": null,
             "election": null,
@@ -424,12 +339,11 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.7082,
+          "latency_s": 0.555,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -438,8 +352,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.25, covenant is 6.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -463,7 +377,7 @@
             }
           },
           "output": {
-            "section": "3.25",
+            "section": "6.11",
             "max_at_test": 3.25,
             "schedule": null,
             "election": null,
@@ -485,12 +399,11 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.6384,
+          "latency_s": 0.4906,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -499,8 +412,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.25, covenant is 6.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -524,7 +437,7 @@
             }
           },
           "output": {
-            "section": "3.25",
+            "section": "6.11",
             "max_at_test": 3.25,
             "schedule": null,
             "election": null,
@@ -558,7 +471,7 @@
             "election"
           ],
           "error": "",
-          "latency_s": 0.3818,
+          "latency_s": 0.2746,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -568,7 +481,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 3.00, covenant is 7.15"
+              "reason": "cited None, covenant is 7.15"
             },
             "level_at_test": {
               "result": "fail",
@@ -592,7 +505,7 @@
             }
           },
           "output": {
-            "section": "3.00",
+            "section": null,
             "max_at_test": 3.0,
             "schedule": null,
             "election": null,
@@ -619,7 +532,7 @@
             "election"
           ],
           "error": "",
-          "latency_s": 0.3924,
+          "latency_s": 0.309,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -629,7 +542,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 3.00, covenant is 7.15"
+              "reason": "cited None, covenant is 7.15"
             },
             "level_at_test": {
               "result": "fail",
@@ -653,7 +566,7 @@
             }
           },
           "output": {
-            "section": "3.00",
+            "section": null,
             "max_at_test": 3.0,
             "schedule": null,
             "election": null,
@@ -680,7 +593,7 @@
             "election"
           ],
           "error": "",
-          "latency_s": 0.3457,
+          "latency_s": 0.2764,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -690,7 +603,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 3.00, covenant is 7.15"
+              "reason": "cited None, covenant is 7.15"
             },
             "level_at_test": {
               "result": "fail",
@@ -714,7 +627,7 @@
             }
           },
           "output": {
-            "section": "3.00",
+            "section": null,
             "max_at_test": 3.0,
             "schedule": null,
             "election": null,
@@ -747,7 +660,7 @@
             "level_at_test"
           ],
           "error": "",
-          "latency_s": 0.0434,
+          "latency_s": 0.0375,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -757,7 +670,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 2.50, covenant is 6.1"
+              "reason": "cited 7.1, covenant is 6.1"
             },
             "level_at_test": {
               "result": "fail",
@@ -781,7 +694,7 @@
             }
           },
           "output": {
-            "section": "2.50",
+            "section": "7.1",
             "max_at_test": 2.5,
             "schedule": null,
             "election": null,
@@ -808,7 +721,7 @@
             "level_at_test"
           ],
           "error": "",
-          "latency_s": 0.0511,
+          "latency_s": 0.0392,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -818,7 +731,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 2.50, covenant is 6.1"
+              "reason": "cited 7.1, covenant is 6.1"
             },
             "level_at_test": {
               "result": "fail",
@@ -842,7 +755,7 @@
             }
           },
           "output": {
-            "section": "2.50",
+            "section": "7.1",
             "max_at_test": 2.5,
             "schedule": null,
             "election": null,
@@ -869,7 +782,7 @@
             "level_at_test"
           ],
           "error": "",
-          "latency_s": 0.0411,
+          "latency_s": 0.0348,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -879,7 +792,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 2.50, covenant is 6.1"
+              "reason": "cited 7.1, covenant is 6.1"
             },
             "level_at_test": {
               "result": "fail",
@@ -903,7 +816,7 @@
             }
           },
           "output": {
-            "section": "2.50",
+            "section": "7.1",
             "max_at_test": 2.5,
             "schedule": null,
             "election": null,
@@ -937,7 +850,7 @@
             "level_at_test"
           ],
           "error": "",
-          "latency_s": 0.6048,
+          "latency_s": 0.4481,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -947,7 +860,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 3.50, covenant is 9.14"
+              "reason": "cited 9.4, covenant is 9.14"
             },
             "level_at_test": {
               "result": "fail",
@@ -971,7 +884,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "9.4",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -997,7 +910,7 @@
             "level_at_test"
           ],
           "error": "",
-          "latency_s": 0.6296,
+          "latency_s": 0.4731,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1007,7 +920,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 3.50, covenant is 9.14"
+              "reason": "cited 9.4, covenant is 9.14"
             },
             "level_at_test": {
               "result": "fail",
@@ -1031,7 +944,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "9.4",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -1057,7 +970,7 @@
             "level_at_test"
           ],
           "error": "",
-          "latency_s": 0.5877,
+          "latency_s": 0.4341,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1067,7 +980,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 3.50, covenant is 9.14"
+              "reason": "cited 9.4, covenant is 9.14"
             },
             "level_at_test": {
               "result": "fail",
@@ -1091,7 +1004,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "9.4",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -1120,11 +1033,10 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.7033,
+          "latency_s": 0.4528,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1133,8 +1045,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.50, covenant is 7.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -1158,7 +1070,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "7.11",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -1181,11 +1093,10 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.6869,
+          "latency_s": 0.4744,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1194,8 +1105,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.50, covenant is 7.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -1219,7 +1130,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "7.11",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -1242,11 +1153,10 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.7275,
+          "latency_s": 0.531,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1255,8 +1165,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.50, covenant is 7.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -1280,7 +1190,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "7.11",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -1310,11 +1220,10 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "step_downs"
           ],
           "error": "",
-          "latency_s": 0.6055,
+          "latency_s": 0.3772,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1323,8 +1232,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 4.00, covenant is 9.14"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -1348,7 +1257,7 @@
             }
           },
           "output": {
-            "section": "4.00",
+            "section": "9.14",
             "max_at_test": 4.0,
             "schedule": null,
             "election": null,
@@ -1371,11 +1280,10 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "step_downs"
           ],
           "error": "",
-          "latency_s": 0.6058,
+          "latency_s": 0.3857,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1384,8 +1292,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 4.00, covenant is 9.14"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -1409,7 +1317,7 @@
             }
           },
           "output": {
-            "section": "4.00",
+            "section": "9.14",
             "max_at_test": 4.0,
             "schedule": null,
             "election": null,
@@ -1432,11 +1340,10 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "step_downs"
           ],
           "error": "",
-          "latency_s": 0.6733,
+          "latency_s": 0.4485,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1445,8 +1352,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 4.00, covenant is 9.14"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -1470,7 +1377,7 @@
             }
           },
           "output": {
-            "section": "4.00",
+            "section": "9.14",
             "max_at_test": 4.0,
             "schedule": null,
             "election": null,
@@ -1507,7 +1414,7 @@
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.2489,
+          "latency_s": 0.1426,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1517,7 +1424,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 0.25, covenant is 6.12"
+              "reason": "cited 5.01, covenant is 6.12"
             },
             "level_at_test": {
               "result": "fail",
@@ -1541,7 +1448,7 @@
             }
           },
           "output": {
-            "section": "0.25",
+            "section": "5.01",
             "max_at_test": 0.25,
             "schedule": null,
             "election": null,
@@ -1570,7 +1477,7 @@
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.2374,
+          "latency_s": 0.1442,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1580,7 +1487,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 0.25, covenant is 6.12"
+              "reason": "cited 5.01, covenant is 6.12"
             },
             "level_at_test": {
               "result": "fail",
@@ -1604,7 +1511,7 @@
             }
           },
           "output": {
-            "section": "0.25",
+            "section": "5.01",
             "max_at_test": 0.25,
             "schedule": null,
             "election": null,
@@ -1633,7 +1540,7 @@
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.2209,
+          "latency_s": 0.1662,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1643,7 +1550,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 0.25, covenant is 6.12"
+              "reason": "cited 5.01, covenant is 6.12"
             },
             "level_at_test": {
               "result": "fail",
@@ -1667,7 +1574,7 @@
             }
           },
           "output": {
-            "section": "0.25",
+            "section": "5.01",
             "max_at_test": 0.25,
             "schedule": null,
             "election": null,
@@ -1696,12 +1603,11 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "level_at_test",
             "election"
           ],
           "error": "",
-          "latency_s": 0.9955,
+          "latency_s": 0.6777,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1710,8 +1616,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 4.25, covenant is 7.09"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "fail",
@@ -1735,7 +1641,7 @@
             }
           },
           "output": {
-            "section": "4.25",
+            "section": "7.09",
             "max_at_test": 4.25,
             "schedule": null,
             "election": null,
@@ -1757,12 +1663,11 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "level_at_test",
             "election"
           ],
           "error": "",
-          "latency_s": 1.0609,
+          "latency_s": 0.8458,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1771,8 +1676,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 4.25, covenant is 7.09"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "fail",
@@ -1796,7 +1701,7 @@
             }
           },
           "output": {
-            "section": "4.25",
+            "section": "7.09",
             "max_at_test": 4.25,
             "schedule": null,
             "election": null,
@@ -1818,12 +1723,11 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "level_at_test",
             "election"
           ],
           "error": "",
-          "latency_s": 1.009,
+          "latency_s": 0.7242,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1832,8 +1736,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 4.25, covenant is 7.09"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "fail",
@@ -1857,7 +1761,7 @@
             }
           },
           "output": {
-            "section": "4.25",
+            "section": "7.09",
             "max_at_test": 4.25,
             "schedule": null,
             "election": null,
@@ -1892,7 +1796,7 @@
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.2885,
+          "latency_s": 0.2058,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1902,7 +1806,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 1.00, covenant is 7.11"
+              "reason": "cited None, covenant is 7.11"
             },
             "level_at_test": {
               "result": "fail",
@@ -1926,7 +1830,7 @@
             }
           },
           "output": {
-            "section": "1.00",
+            "section": null,
             "max_at_test": 1.0,
             "schedule": null,
             "election": null,
@@ -1954,7 +1858,7 @@
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.3832,
+          "latency_s": 0.2496,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -1964,7 +1868,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 1.00, covenant is 7.11"
+              "reason": "cited None, covenant is 7.11"
             },
             "level_at_test": {
               "result": "fail",
@@ -1988,7 +1892,7 @@
             }
           },
           "output": {
-            "section": "1.00",
+            "section": null,
             "max_at_test": 1.0,
             "schedule": null,
             "election": null,
@@ -2016,7 +1920,7 @@
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.309,
+          "latency_s": 0.2082,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2026,7 +1930,7 @@
             },
             "right_clause": {
               "result": "fail",
-              "reason": "cited 1.00, covenant is 7.11"
+              "reason": "cited None, covenant is 7.11"
             },
             "level_at_test": {
               "result": "fail",
@@ -2050,7 +1954,7 @@
             }
           },
           "output": {
-            "section": "1.00",
+            "section": null,
             "max_at_test": 1.0,
             "schedule": null,
             "election": null,
@@ -2079,12 +1983,11 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.8045,
+          "latency_s": 0.6795,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2093,8 +1996,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 2.50, covenant is 9.13"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2118,7 +2021,7 @@
             }
           },
           "output": {
-            "section": "2.50",
+            "section": "9.13",
             "max_at_test": 2.5,
             "schedule": null,
             "election": null,
@@ -2141,12 +2044,11 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.819,
+          "latency_s": 0.6988,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2155,8 +2057,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 2.50, covenant is 9.13"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2180,7 +2082,7 @@
             }
           },
           "output": {
-            "section": "2.50",
+            "section": "9.13",
             "max_at_test": 2.5,
             "schedule": null,
             "election": null,
@@ -2203,12 +2105,11 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.9223,
+          "latency_s": 0.6966,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2217,8 +2118,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 2.50, covenant is 9.13"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2242,7 +2143,7 @@
             }
           },
           "output": {
-            "section": "2.50",
+            "section": "9.13",
             "max_at_test": 2.5,
             "schedule": null,
             "election": null,
@@ -2272,12 +2173,11 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.754,
+          "latency_s": 0.6608,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2286,8 +2186,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.00, covenant is 7.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2311,7 +2211,7 @@
             }
           },
           "output": {
-            "section": "3.00",
+            "section": "7.11",
             "max_at_test": 3.0,
             "schedule": null,
             "election": null,
@@ -2333,12 +2233,11 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.7934,
+          "latency_s": 0.6531,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2347,8 +2246,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.00, covenant is 7.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2372,7 +2271,7 @@
             }
           },
           "output": {
-            "section": "3.00",
+            "section": "7.11",
             "max_at_test": 3.0,
             "schedule": null,
             "election": null,
@@ -2394,12 +2293,11 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election",
             "cash_rule"
           ],
           "error": "",
-          "latency_s": 0.7766,
+          "latency_s": 0.6652,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2408,8 +2306,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.00, covenant is 7.11"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2433,7 +2331,7 @@
             }
           },
           "output": {
-            "section": "3.00",
+            "section": "7.11",
             "max_at_test": 3.0,
             "schedule": null,
             "election": null,
@@ -2462,11 +2360,10 @@
           "run": 1,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election"
           ],
           "error": "",
-          "latency_s": 0.6594,
+          "latency_s": 0.4845,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2475,8 +2372,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.50, covenant is 8.10"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2500,7 +2397,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "8.10",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -2522,11 +2419,10 @@
           "run": 2,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election"
           ],
           "error": "",
-          "latency_s": 0.6273,
+          "latency_s": 0.5139,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2535,8 +2431,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.50, covenant is 8.10"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2560,7 +2456,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "8.10",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,
@@ -2582,11 +2478,10 @@
           "run": 3,
           "passed": false,
           "failed_checks": [
-            "right_clause",
             "election"
           ],
           "error": "",
-          "latency_s": 0.7921,
+          "latency_s": 0.5089,
           "cost_usd": 0.0,
           "judge_cost_usd": 0.0,
           "verdicts": {
@@ -2595,8 +2490,8 @@
               "reason": ""
             },
             "right_clause": {
-              "result": "fail",
-              "reason": "cited 3.50, covenant is 8.10"
+              "result": "pass",
+              "reason": ""
             },
             "level_at_test": {
               "result": "pass",
@@ -2620,7 +2515,7 @@
             }
           },
           "output": {
-            "section": "3.50",
+            "section": "8.10",
             "max_at_test": 3.5,
             "schedule": null,
             "election": null,

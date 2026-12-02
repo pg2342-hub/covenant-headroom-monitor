@@ -11,7 +11,8 @@ import re
 from .doc import _DEF_OPEN, Agreement
 
 _COV = re.compile(r"[^.]{0,300}net leverage ratio[^.]{0,250}?(?:greater than|exceed)\s*(?:\(?[a-z]\)?\s*[^.]{0,80}?)?(\d\.\d{2})\s*(?:to|:)\s*1", re.I)
-_SECTION = re.compile(r"(?:Section\s+)?(\d{1,2}\.\d{1,2})\b")
+# A heading: "Section 7.11" or a bare "7.11" followed by a capitalized title word. Not "3.25 to 1.00".
+_SECTION = re.compile(r"(?:Section\s+(\d{1,2}\.\d{1,2})\b|(?<![\d.$])(\d{1,2}\.\d{1,2})\.?\s*(?=[A-Z][a-z]))")
 _USD = re.compile(r"\$\s?(\d{1,3}(?:,\d{3})+)")
 
 
@@ -24,7 +25,7 @@ def read_terms(doc: Agreement) -> dict:
     if m:
         out["max_at_test"] = float(m.group(1))
         out["evidence"]["covenant"] = m.group(0).strip()
-        secs = _SECTION.findall(doc.text[max(0, m.start() - 800): m.end()])
+        secs = [a or b for a, b in _SECTION.findall(doc.text[max(0, m.start() - 800): m.end()])]
         out["section"] = secs[-1] if secs else None
     nlr = doc.definition("Consolidated Total Net Leverage Ratio") or doc.definition("Consolidated Net Leverage Ratio")
     if nlr:
