@@ -1,0 +1,4506 @@
+{
+  "agent": "agent:claude_replay",
+  "gate": "Covenant reader go-live gate",
+  "runs": 3,
+  "decision": "go",
+  "summary": {
+    "by_run": [
+      {
+        "run": 1,
+        "passed": 11,
+        "total": 12,
+        "critical": 0
+      },
+      {
+        "run": 2,
+        "passed": 11,
+        "total": 12,
+        "critical": 0
+      },
+      {
+        "run": 3,
+        "passed": 12,
+        "total": 12,
+        "critical": 0
+      }
+    ],
+    "total_cost_usd": 0.0,
+    "total_judge_cost_usd": 0.0,
+    "mean_latency_s": 0.041241
+  },
+  "gate_result": {
+    "decision": "go",
+    "reasons": [
+      "every rule held on all 3 run(s), no critical failures"
+    ],
+    "rules": [
+      {
+        "name": "all agreements",
+        "run": 1,
+        "passed": 11,
+        "total": 12,
+        "required": 11,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "edge agreements",
+        "run": 1,
+        "passed": 6,
+        "total": 7,
+        "required": 6,
+        "held": true,
+        "on_fail": "partial"
+      },
+      {
+        "name": "all agreements",
+        "run": 2,
+        "passed": 11,
+        "total": 12,
+        "required": 11,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "edge agreements",
+        "run": 2,
+        "passed": 6,
+        "total": 7,
+        "required": 6,
+        "held": true,
+        "on_fail": "partial"
+      },
+      {
+        "name": "all agreements",
+        "run": 3,
+        "passed": 12,
+        "total": 12,
+        "required": 11,
+        "held": true,
+        "on_fail": "no-go"
+      },
+      {
+        "name": "edge agreements",
+        "run": 3,
+        "passed": 7,
+        "total": 7,
+        "required": 6,
+        "held": true,
+        "on_fail": "partial"
+      }
+    ],
+    "critical_failures": {}
+  },
+  "checks": [
+    {
+      "id": "quotes_verbatim",
+      "text": "Every quote the reader relies on is really in the agreement.",
+      "critical": true
+    },
+    {
+      "id": "right_clause",
+      "text": "The cited section is the leverage covenant itself, not a condition that mentions the ratio.",
+      "critical": true
+    },
+    {
+      "id": "level_at_test",
+      "text": "The maximum ratio at the test date is right.",
+      "critical": true
+    },
+    {
+      "id": "step_downs",
+      "text": "Every step-down in the schedule is right.",
+      "critical": false
+    },
+    {
+      "id": "election",
+      "text": "The temporary higher maximum the borrower can elect is right (or correctly absent).",
+      "critical": false
+    },
+    {
+      "id": "cash_rule",
+      "text": "How much cash nets against debt is right, and a malformed figure is flagged, not read.",
+      "critical": false
+    },
+    {
+      "id": "cost_savings",
+      "text": "Whether projected cost savings can be added back to EBITDA is right.",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "QNST",
+      "group": "routine",
+      "title": "QuinStreet, Section 6.11(a)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0415,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.11(a)",
+            "max_at_test": 3.25,
+            "schedule": null,
+            "election": {
+              "max": 3.75
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Covenant first tested for fiscal quarter ending June 30, 2026; flat 3.25x applies at 2026-09-30 unless Borrower has elected Adjusted Covenant Period (3.75x for Specified Quarter + 4 subsequent quarters) in connection with a Material Acquisition; re-election requires two quarters of compliance at 3.25x after an Adjusted Covenant Period.",
+              "Netted cash limited to Unrestricted Qualified Cash and Cash Equivalents (held with/through MUFG or subject to a Control Agreement), capped at Cash Netting Cap of $30,000,000.",
+              "Run-rate cost savings addback (clause (xi)) combined with restructuring (xii) and nonrecurring charges (xiii) capped at 20% of Consolidated Adjusted EBITDA (pre-addback); 12-month realization window and officer certification required.",
+              "Consolidated Adjusted EBITDA deemed amounts for quarters Dec-2024 through Sep-2025 (not relevant for 9/30/2026 LTM)."
+            ],
+            "evidence": {
+              "covenant": "Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1.00",
+              "cash": "\"Cash Netting Cap\" means an amount equal to $30,000,000.",
+              "cost_savings": "the amount of any pro forma \"run-rate\" cost savings, operating expense reductions and other cost synergies related to acquisitions, mergers, business combinations, dispositions, operating improvements, restructurings, cost savings and similar initiatives, actions or events (collectively, \"Expected Cost Savings\")",
+              "election": "the maximum Consolidated Total Net Leverage Ratio permitted under this Section 6.11(a) shall be increased to 3.75 to 1.00 for (i) the pro forma calculation of the Consolidated Total Net Leverage Ratio as determined as of the last day of the Specified Quarter and (ii) each of the subsequent four (4) consecutive fiscal quarters ending immediately following the Specified Quarter"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 30459,
+              "output_tokens": 1367,
+              "turns": 5,
+              "latency_s": 12.42,
+              "cost_usd": 0.14918,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Cash Netting Cap"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Qualified Cash"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0348,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.11(a)",
+            "max_at_test": 3.25,
+            "schedule": null,
+            "election": {
+              "max": 3.75
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Covenant first tested for fiscal quarter ending June 30, 2026; 3.25x flat level applies at 2026-09-30 unless a Material Acquisition election (3.75x for Specified Quarter + 4 following quarters) is in effect; re-election requires 2 consecutive quarters of compliance at 3.25x after an Adjusted Covenant Period.",
+              "Netted cash limited to Unrestricted Qualified Cash and Cash Equivalents (held with/through MUFG or subject to a Control Agreement), capped at the $30,000,000 Cash Netting Cap.",
+              "Expected Cost Savings addback (clause (xi)) combined with restructuring (xii) and non-recurring charges (xiii) capped at 20% of Consolidated Adjusted EBITDA; requires Responsible Officer certification; 12-month realization window.",
+              "Consolidated Adjusted EBITDA has deemed amounts for the quarters Dec 2024 through Sep 2025 (not relevant to the 9/30/2026 LTM).",
+              "Minor drafting issue: clause (xiii) is missing a closing parenthesis ('calculated prior to giving effect to such addbacks; plus') \u2013 no numeric effect."
+            ],
+            "evidence": {
+              "covenant": "Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1.00",
+              "cash": "\"Cash Netting Cap\" means an amount equal to $30,000,000.",
+              "cost_savings": "the amount of any pro forma \"run-rate\" cost savings, operating expense reductions and other cost synergies related to acquisitions, mergers, business combinations, dispositions, operating improvements, restructurings, cost savings and similar initiatives, actions or events (collectively, \"Expected Cost Savings\")",
+              "election": "at the written election of the Borrower to the Administrative Agent, the maximum Consolidated Total Net Leverage Ratio permitted under this Section 6.11(a) shall be increased to 3.75 to 1.00"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 30448,
+              "output_tokens": 1340,
+              "turns": 5,
+              "latency_s": 11.06,
+              "cost_usd": 0.14859,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Cash Netting Cap"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Qualified Cash"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0343,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.11(a)",
+            "max_at_test": 3.25,
+            "schedule": null,
+            "election": {
+              "max": 3.75
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Covenant first tested for fiscal quarter ending June 30, 2026; 3.25x flat level applies at 2026-09-30 unless Borrower has elected Adjusted Covenant Period (3.75x) in connection with a Material Acquisition for the Specified Quarter plus 4 subsequent quarters; re-election requires two quarters of compliance at 3.25x after the prior Adjusted Covenant Period.",
+              "Cash netting limited to Unrestricted Qualified Cash and Cash Equivalents (held with/through MUFG or subject to a Control Agreement), capped at the $30,000,000 Cash Netting Cap.",
+              "Run-rate cost savings addback (clause (xi)) combined with restructuring (xii) and nonrecurring charges (xiii) capped at 20% of Consolidated Adjusted EBITDA (pre-addback); 12-month realization window and Responsible Officer certification required.",
+              "Consolidated Adjusted EBITDA deemed amounts for quarters ending 12/31/2024 through 9/30/2025 (not relevant to 9/30/2026 LTM)."
+            ],
+            "evidence": {
+              "covenant": "Commencing with the fiscal quarter ending on June 30, 2026, the Borrower shall not permit the Consolidated Total Net Leverage Ratio, to be greater than 3.25 to 1.00",
+              "cash": "\"Cash Netting Cap\" means an amount equal to $30,000,000.",
+              "cost_savings": "the amount of any pro forma \"run-rate\" cost savings, operating expense reductions and other cost synergies related to acquisitions, mergers, business combinations, dispositions, operating improvements, restructurings, cost savings and similar initiatives, actions or events (collectively, \"Expected Cost Savings\")",
+              "election": "in connection with a Material Acquisition, at the written election of the Borrower to the Administrative Agent, the maximum Consolidated Total Net Leverage Ratio permitted under this Section 6.11(a) shall be increased to 3.75 to 1.00"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 30460,
+              "output_tokens": 1326,
+              "turns": 5,
+              "latency_s": 11.52,
+              "cost_usd": 0.14836,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Cash Netting Cap"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Qualified Cash"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "SMTC",
+      "group": "edge",
+      "title": "Semtech, Section 7.15(a), covenant drafted as \"Maintain ... of greater than\"",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0573,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.15(a)",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": {
+              "max": 4.5
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Drafting error: Section 7.15(a) reads 'Maintain a Consolidated Total Net Leverage Ratio ... of greater than 4.00:1.00'. Taken literally, this would set a minimum. It was almost certainly meant to say 'not greater than'. Confirm the intended wording with counsel or agent. 7.15(b) has the same problem ('of less than 2.50:1.00').",
+              "Material Acquisition step-up: the maximum rises to 4.50:1.00 for the four Fiscal Periods ending on or after the closing of a Material Acquisition. The step-up applies automatically on a qualifying acquisition; it is not elected. Check whether any Material Acquisition affects the 2026-09-30 test.",
+              "Consolidated Net Cash nets all unrestricted cash and Cash Equivalents with no dollar cap. Cash proceeds of newly incurred debt are not netted for incurrence tests (Section 1.x(f)).",
+              "Cost savings/synergies addback under clause (c) is capped at 15% of Consolidated EBITDA and limited to 5 fiscal quarters.",
+              "The stray page number '156' appears inside the 7.15(a) text ('Section 156 10.01'). This looks like a formatting artifact."
+            ],
+            "evidence": {
+              "covenant": "Maintain a Consolidated Total Net Leverage Ratio, as determined as of the last day of each full Fiscal Period ended on or after the Closing Date, of greater than 4.00:1.00 for the applicable Fiscal Period",
+              "cash": "\"Consolidated Net Cash\" means, as determined as of any date of determination, calculated for Borrower and its Restricted Subsidiaries on a Consolidated basis, all cash or Cash Equivalents of the Borrower and its Restricted Subsidiaries that is not Restricted.",
+              "cost_savings": "plus (c) the annualized amount of net cost savings, operating expense reductions and synergies reasonably projected by the Borrower in good faith to be realized as a result of specified actions",
+              "election": "such ratio shall be increased to 4.50:1.00 for the end of the succeeding four Fiscal Periods ending on or after the date of consummation of such Material Acquisition"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 15535,
+              "output_tokens": 1377,
+              "turns": 3,
+              "latency_s": 11.31,
+              "cost_usd": 0.08968,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.15"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Net Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0519,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.15(a)",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": {
+              "max": 4.5
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Covenant text reads 'Maintain a Consolidated Total Net Leverage Ratio ... of greater than 4.00:1.00', which looks like a drafting error for 'not greater than'. Section 7.15(b) has the same problem ('of less than 2.50:1.00'). Confirm the intended reading.",
+              "The increase to 4.50:1.00 applies automatically after any Material Acquisition and lasts for four Fiscal Periods, counting the period in which the acquisition closes. Check whether a Material Acquisition affects the 2026-09-30 test.",
+              "Cash netting has no dollar cap: all unrestricted cash and Cash Equivalents of Borrower and its Restricted Subsidiaries can be netted. Confirm the definition of 'Restricted'.",
+              "The add-back for projected cost savings and synergies is capped at 15% of Consolidated EBITDA and limited to five fiscal quarters. EBITDA also allows add-backs consistent with Regulation S-X."
+            ],
+            "evidence": {
+              "covenant": "Maintain a Consolidated Total Net Leverage Ratio, as determined as of the last day of each full Fiscal Period ended on or after the Closing Date, of greater than 4.00:1.00 for the applicable Fiscal Period",
+              "cash": "\"Consolidated Net Cash\" means, as determined as of any date of determination, calculated for Borrower and its Restricted Subsidiaries on a Consolidated basis, all cash or Cash Equivalents of the Borrower and its Restricted Subsidiaries that is not Restricted.",
+              "cost_savings": "plus (c) the annualized amount of net cost savings, operating expense reductions and synergies reasonably projected by the Borrower in good faith to be realized as a result of specified actions",
+              "election": "such ratio shall be increased to 4.50:1.00 for the end of the succeeding four Fiscal Periods ending on or after the date of consummation of such Material Acquisition"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 15527,
+              "output_tokens": 1268,
+              "turns": 3,
+              "latency_s": 10.81,
+              "cost_usd": 0.08747,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.15"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Net Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0522,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.15(a)",
+            "max_at_test": 4,
+            "schedule": null,
+            "election": {
+              "max": 4.5
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Section 7.15(a) reads 'Maintain a Consolidated Total Net Leverage Ratio ... of greater than 4.00:1.00' \u2014 this is a negative covenant ('will not ... Maintain'), so the effective maximum is 4.00:1.00.",
+              "Material Acquisition step-up to 4.50:1.00 lasts for four Fiscal Periods, starting with the period in which the acquisition closes. Check whether any Material Acquisition closed that would make 4.50x apply at 9/30/2026.",
+              "Cash netting: Consolidated Net Cash is all unrestricted cash and Cash Equivalents of Borrower and its Restricted Subsidiaries, with no dollar cap.",
+              "Cost savings/synergies addback (clause (c)) is capped at 15% of Consolidated EBITDA, with a five-quarter realization window. There is also a Regulation S-X addback in clause (a)(xxii).",
+              "Other tests use their own levels: Permitted Acquisitions are tested 0.25x below the covenant, 7.02(q) Investments at 3.75x, and Restricted Payments at 3.00x. These are not the covenant."
+            ],
+            "evidence": {
+              "covenant": "Section 7.15. Financial Covenants. (a) Maximum Consolidated Total Net Leverage Ratio. Maintain a Consolidated Total Net Leverage Ratio, as determined as of the last day of each full Fiscal Period ended on or after the Closing Date, of greater than 4.00:1.00 for the applicable Fiscal Period",
+              "cash": "\"Consolidated Net Cash\" means, as determined as of any date of determination, calculated for Borrower and its Restricted Subsidiaries on a Consolidated basis, all cash or Cash Equivalents of the Borrower and its Restricted Subsidiaries that is not Restricted.",
+              "cost_savings": "plus (c) the annualized amount of net cost savings, operating expense reductions and synergies reasonably projected by the Borrower in good faith to be realized as a result of specified actions",
+              "election": "such ratio shall be increased to 4.50:1.00 for the end of the succeeding four Fiscal Periods ending on or after the date of consummation of such Material Acquisition"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 31780,
+              "output_tokens": 1491,
+              "turns": 5,
+              "latency_s": 13.45,
+              "cost_usd": 0.15694,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.15"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Net Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Article 7 Negative Covenants Borrower shall not, nor shall it permit"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "UTI",
+      "group": "routine",
+      "title": "Universal Technical Institute, Section 6.1, first test 2026-09-30",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0274,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.1",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Consolidated Adjusted EBITDA adds back acquisition/new program/campus start-up costs and non-recurring restructuring, integration and business optimization charges, capped together at 20% of Consolidated Adjusted EBITDA. It does not add back projected cost savings or synergies, and Pro Forma Basis has no run-rate synergy add-back.",
+              "Under Section 1.4, Specified Transactions after the end of the four-quarter period are not given pro forma effect when testing Section 6.1.",
+              "Unrestricted Cash covers only cash of the Loan Parties that is not 'Restricted'. Check what 'Restricted' means.",
+              "The covenant is first tested at the quarter ending 2026-09-30, which is the given test date. The search found no acquisition step-up or other election."
+            ],
+            "evidence": {
+              "covenant": "6.1 Maximum Consolidated Total Net Leverage Ratio. The Borrower shall not permit the Consolidated Total Net Leverage Ratio to be greater than 3.00 to 1.00 as of the last day of any Fiscal Quarter, commencing with the Fiscal Quarter ending September 30, 2026.",
+              "cash": "Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000 as of such date",
+              "cost_savings": "(b) non-recurring restructuring charges, reserves, integration costs, or other business optimization expenses, costs, or operating expenditures in connection with the foregoing, including those one-time charges incurred pursuant to Borrower's Growth and Diversification Strategy; provided that, for any period, the aggregate amount added back pursuant to clauses (a) and (b) shall not exceed 20% of Consolidated Adjusted EBITDA"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 34906,
+              "output_tokens": 1348,
+              "turns": 6,
+              "latency_s": 13.26,
+              "cost_usd": 0.16658,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.1"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies projected"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase leverage ratio 3.50"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.027,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.1",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Covenant first tested at the Fiscal Quarter ending September 30, 2026, which is the test date given; flat 3.00x with no step-downs and no acquisition holiday found.",
+              "Consolidated Adjusted EBITDA adds back actual acquisition/new program/campus start-up costs and non-recurring restructuring/integration/business optimization expenses (incl. Growth and Diversification Strategy charges), capped at 20% of Consolidated Adjusted EBITDA; no add-back for projected cost savings or synergies found (Pro Forma Basis also contains none).",
+              "Unrestricted Cash is limited to Loan Parties' cash not 'Restricted'; confirm the definition of Restricted.",
+              "Per Section 1.4, Specified Transactions occurring after the end of the test period are not given pro forma effect for Section 6.1 compliance."
+            ],
+            "evidence": {
+              "covenant": "The Borrower shall not permit the Consolidated Total Net Leverage Ratio to be greater than 3.00 to 1.00 as of the last day of any Fiscal Quarter, commencing with the Fiscal Quarter ending September 30, 2026.",
+              "cash": "Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000 as of such date",
+              "cost_savings": "provided that, for any period, the aggregate amount added back pursuant to clauses (a) and (b) shall not exceed 20% of Consolidated Adjusted EBITDA for such period (after giving effect to any such amounts)"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 34901,
+              "output_tokens": 1327,
+              "turns": 6,
+              "latency_s": 11.72,
+              "cost_usd": 0.16614,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.1"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies projected"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase leverage ratio 3.50 to 1.00"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0279,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.1",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 30000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Consolidated Adjusted EBITDA adds back actual acquisition/new program/campus start-up costs and non-recurring restructuring, integration and business optimization costs (including Growth and Diversification Strategy charges), capped at 20% of Consolidated Adjusted EBITDA. These are actual costs; there is no addback for projected cost savings or synergies.",
+              "Pro Forma Basis (Section 1.4) applies to the covenant, but Specified Transactions that occur after the end of the test period are not given pro forma effect for compliance with Section 6.1.",
+              "Unrestricted Cash covers cash and Cash Equivalents of the Loan Parties only, and only if they are not Restricted. Check the definition of 'Restricted'.",
+              "No acquisition holiday or step-up election was found in the covenant section."
+            ],
+            "evidence": {
+              "covenant": "6.1 Maximum Consolidated Total Net Leverage Ratio. The Borrower shall not permit the Consolidated Total Net Leverage Ratio to be greater than 3.00 to 1.00 as of the last day of any Fiscal Quarter, commencing with the Fiscal Quarter ending September 30, 2026.",
+              "cash": "Consolidated Total Funded Indebtedness minus Unrestricted Cash in an amount not to exceed $30,000,000 as of such date",
+              "cost_savings": "provided that, for any period, the aggregate amount added back pursuant to clauses (a) and (b) shall not exceed 20% of Consolidated Adjusted EBITDA for such period (after giving effect to any such amounts)"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 34893,
+              "output_tokens": 1273,
+              "turns": 6,
+              "latency_s": 10.95,
+              "cost_usd": 0.16503,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.1"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies projected"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase leverage ratio 3.50"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "SGC",
+      "group": "routine",
+      "title": "Superior Group of Companies, Section 9.14",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0295,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.14",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "The 'Unrestricted Cash' definition seems cut off. It ends after clause (ii) with a trailing comma ('...for the benefit of the Secured Parties,') and the next definition follows straight after. There may be a missing clause (iii), possibly a dollar cap or a domestic/deposit-account control condition. No dollar cap appears in the text, so cash is treated as uncapped. Check this against the executed agreement.",
+              "Consolidated EBITDA has no add-back for projected cost savings or synergies. Non-recurring items (b)(v) and Permitted Acquisition transaction expenses (b)(ix) together are capped at 20% of Consolidated EBITDA, measured before those add-backs.",
+              "There is no acquisition holiday or step-up in Section 9.14. The Permitted Acquisition definition requires pro forma leverage at least 0.50x below the Section 9.14 level, which is 3.50x. The Restricted Payments basket in 9.4(c) has its own 3.50x test. Neither of these is the covenant.",
+              "Net debt counts only certain kinds of Indebtedness: borrowed money, notes, capital leases, conditional sales, and earnouts to the extent they appear as debt under GAAP. Section 1.3 excludes the cash proceeds of newly incurred debt from cash netting in pro forma tests."
+            ],
+            "evidence": {
+              "covenant": "9.14 Maximum Consolidated Total Net Leverage Ratio. Permit the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the four fiscal quarters then ended, to exceed 4.00:1.00.",
+              "cash": "less (ii) Unrestricted Cash of the Borrower and its Subsidiaries on a consolidated basis to (b) Consolidated EBITDA for the four fiscal quarters most recently ended.",
+              "cost_savings": "(v) (or less) any non-recurring items reducing (or increasing) such earnings for such period; provided, that the aggregate amount added back pursuant to this clause (b)(v), in the aggregate with the amount added back pursuant to clause (b)(ix) of this definition, shall in no event exceed twenty percent (20%) of Consolidated EBITDA for any Measurement Period",
+              "election": ""
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 48852,
+              "output_tokens": 1740,
+              "turns": 7,
+              "latency_s": 16.3,
+              "cost_usd": 0.23021,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.14"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Cash means the sum of the aggregate amount of cash"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase leverage ratio 4.50"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Cash not to exceed"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0297,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.14",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "The Unrestricted Cash definition ends with a trailing comma after clause (ii) and goes straight into the next definition ('USA PATRIOT Act'). A clause (iii), possibly a dollar cap, may have been left out by mistake. No cap appears in the text as written. Check this against the executed agreement.",
+              "Consolidated EBITDA has no add-back for projected cost savings or synergies. Non-recurring items (b)(v) and Permitted Acquisition transaction expenses (b)(ix) are added back but together are capped at 20% of Consolidated EBITDA.",
+              "Section 9.14 sets no step-downs and no acquisition holiday. Note that a Permitted Acquisition requires pro forma leverage at least 0.50x below the Section 9.14 level, which is 3.50x.",
+              "Debt in the numerator includes earnouts from Acquisitions to the extent GAAP requires them to be shown as debt."
+            ],
+            "evidence": {
+              "covenant": "9.14 Maximum Consolidated Total Net Leverage Ratio. Permit the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the four fiscal quarters then ended, to exceed 4.00:1.00.",
+              "cash": "less (ii) Unrestricted Cash of the Borrower and its Subsidiaries on a consolidated basis to (b) Consolidated EBITDA for the four fiscal quarters most recently ended.",
+              "cost_savings": "(v) (or less) any non-recurring items reducing (or increasing) such earnings for such period; provided, that the aggregate amount added back pursuant to this clause (b)(v), in the aggregate with the amount added back pursuant to clause (b)(ix) of this definition, shall in no event exceed twenty percent (20%) of Consolidated EBITDA for any Measurement Period"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 63295,
+              "output_tokens": 1597,
+              "turns": 8,
+              "latency_s": 15.06,
+              "cost_usd": 0.28512,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.14"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase Section 9.14 leverage"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Cash not to exceed"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "pro forma adjustments run-rate expected"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0309,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.14",
+            "max_at_test": 4,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "The 'Unrestricted Cash' definition ends abruptly after clause (ii) with a trailing comma (\"...for the benefit of the Secured Parties, \") and goes straight into the next definition. A clause (iii) that may have contained a dollar cap or other limit looks to be missing. Check against the executed copy.",
+              "Consolidated EBITDA has no addback for projected cost savings or synergies. Non-recurring items (b)(v) and Permitted Acquisition transaction expenses (b)(ix) are together capped at 20% of Consolidated EBITDA, calculated before the addback.",
+              "No 'Pro Forma Basis' definition was found. Check how pro forma acquisition adjustments work, including the 'reasonable pro forma adjustments' wording in Permitted Acquisition clause (v).",
+              "The agreement has no acquisition holiday or step-up. Permitted Acquisitions instead need pro forma leverage at least 0.50x below the 9.14 level (that is, 3.50x or less). Restricted Payments under the $35mm basket need 3.50x or less pro forma.",
+              "Debt in the ratio includes earnouts to the extent they appear as debt under GAAP."
+            ],
+            "evidence": {
+              "covenant": "9.14 Maximum Consolidated Total Net Leverage Ratio. Permit the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the four fiscal quarters then ended, to exceed 4.00:1.00.",
+              "cash": "less (ii) Unrestricted Cash of the Borrower and its Subsidiaries on a consolidated basis to (b) Consolidated EBITDA for the four fiscal quarters most recently ended.",
+              "cost_savings": "(v) (or less) any non-recurring items reducing (or increasing) such earnings for such period; provided, that the aggregate amount added back pursuant to this clause (b)(v), in the aggregate with the amount added back pursuant to clause (b)(ix) of this definition, shall in no event exceed twenty percent (20%) of Consolidated EBITDA for any Measurement Period"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 32709,
+              "output_tokens": 1681,
+              "turns": 5,
+              "latency_s": 14.05,
+              "cost_usd": 0.16446,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.14"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Unrestricted Cash means the sum of the aggregate amount of cash and Cash Equivalents"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies pro forma"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "step-up leverage ratio increase Material Acquisition 4.50"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "AVO",
+      "group": "edge",
+      "title": "Mission Produce, Section 7.11(a), only cash above $5 million nets",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0372,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11(a)",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "floor",
+              "usd": 5000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Cash netting is a floor, not a cap: only Designated Cash (unrestricted cash and Cash Equivalents of Loan Parties in US deposit/securities accounts) in excess of $5,000,000 is subtracted; no maximum on netting.",
+              "Cost savings add-backs: Cantaloupe Acquisition run-rate synergies capped at $25,000,000 over the agreement term (actions within 15 months of funding, 12-month look-forward per action); other Permitted Acquisition synergies combined with restructuring costs capped at 20% of Consolidated EBITDA less Cantaloupe amounts. Separate cap of $23,000,000 on Cantaloupe implementation costs.",
+              "No acquisition step-up / covenant holiday found in Section 7.11(a); flat 3.50x throughout.",
+              "Investments (7.03(l)) and Restricted Payments (7.06(c)) baskets use a 3.00x incurrence test described as 0.50 below the covenant; consistent with 3.50x."
+            ],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1.0.",
+              "cash": "minus (ii) Designated Cash as of such date in excess of $5,000,000",
+              "cost_savings": "the amount of net \"run rate\" cost savings, cost synergies and operating expense reductions for such period that are related to any Acquisition permitted pursuant to Section 7.03",
+              "election": ""
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 41175,
+              "output_tokens": 1255,
+              "turns": 6,
+              "latency_s": 11.36,
+              "cost_usd": 0.1898,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Designated Cash"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Section 7.11(a) increased Material Acquisition election 4.00 to 1.0"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0367,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11(a)",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "floor",
+              "usd": 5000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Cash netting: only Designated Cash (unrestricted cash and Cash Equivalents of Loan Parties held in US deposit/securities accounts) above $5,000,000 is subtracted. There is no dollar cap on the amount above that.",
+              "Cost savings add-backs: Cantaloupe Acquisition run-rate synergies under (b)(xi)(A) are capped at $25,000,000 over the life of the agreement. They must come from actions taken within 15 months of the Cantaloupe Acquisition Funding Date, and each can be added back for no more than 12 months after the action. Synergies from other acquisitions under (b)(xi)(B) count together with restructuring under (b)(x)(B) toward a cap of 20% of EBITDA, less the (x)(A)/(xi)(A) amounts. Check whether Cantaloupe add-backs are still available at 9/30/2026.",
+              "Sections 7.03(l) and 7.06(c) say 3.00x is '0.50 less than the maximum' under 7.11(a). That matches the flat 3.50x. I found no covenant holiday or step-up election."
+            ],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1.0.",
+              "cash": "minus (ii) Designated Cash as of such date in excess of $5,000,000",
+              "cost_savings": "the amount of net \"run rate\" cost savings, cost synergies and operating expense reductions for such period that are related to any Acquisition permitted pursuant to Section 7.03"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 27314,
+              "output_tokens": 1234,
+              "turns": 4,
+              "latency_s": 10.45,
+              "cost_usd": 0.13394,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Designated Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase maximum Consolidated Total Net Leverage Ratio 7.11(a)"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0377,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11(a)",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": null,
+            "cash": {
+              "kind": "floor",
+              "usd": 5000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Cash netting is a floor, not a cap: only Designated Cash (unrestricted cash/Cash Equivalents of Loan Parties held in US deposit/securities accounts) in excess of $5,000,000 is netted; no upper cap stated.",
+              "Cost savings add-backs: (b)(xi)(A) Cantaloupe Acquisition run-rate synergies capped at $25,000,000 over the life of the agreement (actions within 15 months of funding date, 12-month look-forward); (b)(xi)(B) other Permitted Acquisition synergies combined with restructuring (x)(B) capped at 20% of EBITDA less (x)(A)/(xi)(A) amounts.",
+              "No covenant holiday/step-up election found in 7.11; 3.50x flat level since first fiscal quarter after Closing Date.",
+              "Sections 7.03(l) and 7.06(c) describe 3.00x as '0.50 less than the maximum' - consistent with 3.50x."
+            ],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower, commencing with the first fiscal quarter ending after the Closing Date, to be greater than 3.50 to 1.0.",
+              "cash": "minus (ii) Designated Cash as of such date in excess of $5,000,000",
+              "cost_savings": "the amount of net \"run rate\" cost savings, cost synergies and operating expense reductions for such period that are related to any Acquisition permitted pursuant to Section 7.03"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 41182,
+              "output_tokens": 1220,
+              "turns": 6,
+              "latency_s": 11.36,
+              "cost_usd": 0.18913,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Designated Cash"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Section 7.11(a) increased Material Acquisition election"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "LYTS",
+      "group": "edge",
+      "title": "LSI Industries, Section 9.14, steps down to 3.50x",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0281,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.14",
+            "max_at_test": 4.0,
+            "schedule": [
+              {
+                "through": "2026-09-30",
+                "max": 4.0
+              },
+              {
+                "through": "2027-06-30",
+                "max": 3.75
+              },
+              {
+                "through": null,
+                "max": 3.5
+              }
+            ],
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 20000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Section 9.14(a) says 'for any fiscal quarter ending thereafter through September 30, 2026' and never states what 'thereafter' refers to, so the first test quarter is unclear. Pricing is first recomputed at June 30, 2026, which suggests that is the first test date. Confirm with counsel or the agent.",
+              "Consolidated EBITDA has capped add-backs: unconsummated Permitted Acquisition costs up to $2.0M; restructuring and plant realignment costs up to 2.5% of EBITDA; Closing Date Acquisition Target one-time charges up to $5.0M for the first two quarters, then $4.0M. It also has an uncapped add-back for severance and is adjusted on a Pro Forma Basis for Specified Transactions. A search for 'cost savings synergies pro forma' found no cost-savings or synergies language, but the Pro Forma Basis mechanics are not defined under that name and could not be reviewed.",
+              "Netted cash is 'unrestricted cash and Cash Equivalents' (lowercase 'unrestricted'), capped at $20,000,000."
+            ],
+            "evidence": {
+              "covenant": "Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1.00, (b) for the fiscal quarter ending December 31, 2026 and any fiscal quarter ending thereafter through June 30, 2027, 3.75 to 1.00 and (c) for the fiscal quarter ending September 30, 2027 and each fiscal quarter ending thereafter, 3.50 to 1.00.",
+              "cash": "(ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000",
+              "cost_savings": "For purposes of this Agreement, Consolidated EBITDA shall be adjusted on a Pro Forma Basis for any period of measurement during which any Specified Transaction has occurred"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 41433,
+              "output_tokens": 1541,
+              "turns": 6,
+              "latency_s": 13.67,
+              "cost_usd": 0.19655,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.14"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase Consolidated Total Net Leverage Ratio 0.50"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies pro forma"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0282,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.14",
+            "max_at_test": 4.0,
+            "schedule": [
+              {
+                "through": "2026-09-30",
+                "max": 4.0
+              },
+              {
+                "through": "2027-06-30",
+                "max": 3.75
+              },
+              {
+                "through": null,
+                "max": 3.5
+              }
+            ],
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 20000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Section 9.14(a) says 'for any fiscal quarter ending thereafter through September 30, 2026' but does not say what 'thereafter' refers to, so the first test date is not stated. The pricing grid is first recomputed for the quarter ending June 30, 2026. Confirm the first covenant test date.",
+              "Consolidated EBITDA has no add-back for projected cost savings or synergies. There are capped add-backs: Permitted Acquisition costs for deals not yet closed (up to $2.0M), restructuring and plant realignment (up to 2.5% of EBITDA), and one-time items of the Closing Date Acquisition Target ($5.0M, then $4.0M). It also has an uncapped add-back for severance and pro forma adjustments for Specified Transactions. Check the full Pro Forma Basis definition to confirm it does not include run-rate adjustments.",
+              "Permitted Acquisitions and incremental loans need a cushion below the 9.14 level (0.50x and 0.25x). These are not covenant elections."
+            ],
+            "evidence": {
+              "covenant": "Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1.00, (b) for the fiscal quarter ending December 31, 2026 and any fiscal quarter ending thereafter through June 30, 2027, 3.75 to 1.00 and (c) for the fiscal quarter ending September 30, 2027 and each fiscal quarter ending thereafter, 3.50 to 1.00.",
+              "cash": "(ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000",
+              "cost_savings": "(x) restructuring and plant realignment costs; provided that the aggregate amount added back pursuant to this clause (b)(x) shall not exceed 2.5% of Consolidated EBITDA for any period of four fiscal quarters"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 33762,
+              "output_tokens": 1611,
+              "turns": 5,
+              "latency_s": 13.23,
+              "cost_usd": 0.16727,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.14"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "\"Pro Forma Basis\" means"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio increase Material Acquisition election"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0285,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.14",
+            "max_at_test": 4.0,
+            "schedule": [
+              {
+                "through": "2026-09-30",
+                "max": 4.0
+              },
+              {
+                "through": "2027-06-30",
+                "max": 3.75
+              },
+              {
+                "through": null,
+                "max": 3.5
+              }
+            ],
+            "election": null,
+            "cash": {
+              "kind": "cap",
+              "usd": 20000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Section 9.14(a) reads 'for any fiscal quarter ending thereafter through September 30, 2026' \u2013 'thereafter' has no antecedent (likely meant after the Closing Date); the start of the first test period is unclear. Pricing grid recomputation starts with the quarter ending June 30, 2026.",
+              "No projected cost savings/synergies addback; Pro Forma Basis includes only acquired-target income statement items reflected in financial statements reasonably acceptable to Agent. EBITDA addbacks include restructuring/plant realignment capped at 2.5% of EBITDA, uncompleted-acquisition costs capped at $2.0m, and Closing Date Acquisition Target one-time charges capped at $5.0m/$4.0m.",
+              "No covenant step-up election after acquisitions; Permitted Acquisitions need pro forma leverage 0.50x inside the 9.14 level, and incremental loans need 0.25x inside it."
+            ],
+            "evidence": {
+              "covenant": "Permit at any time the Consolidated Total Net Leverage Ratio, calculated as of the end of each fiscal quarter for the period of four consecutive fiscal quarters then ended, to exceed (a) for any fiscal quarter ending thereafter through September 30, 2026, 4.00 to 1.00, (b) for the fiscal quarter ending December 31, 2026 and any fiscal quarter ending thereafter through June 30, 2027, 3.75 to 1.00 and (c) for the fiscal quarter ending September 30, 2027 and each fiscal quarter ending thereafter, 3.50 to 1.00.",
+              "cash": "(i) Consolidated Funded Debt minus (ii) unrestricted cash and Cash Equivalents of the Borrower and its Subsidiaries in an amount not to exceed $20,000,000 to (b) Consolidated EBITDA for the four fiscal quarters most recently ended.",
+              "cost_savings": "(x) restructuring and plant realignment costs; provided that the aggregate amount added back pursuant to this clause (b)(x) shall not exceed 2.5% of Consolidated EBITDA for any period of four fiscal quarters"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 86428,
+              "output_tokens": 1908,
+              "turns": 9,
+              "latency_s": 17.78,
+              "cost_usd": 0.38387,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Financial Covenants Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.14"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "\"Pro Forma Basis\" means"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "such income statement items pro forma adjustments factually supportable"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Pro Forma Effect Specified Transaction deemed to have occurred first day provided that such income statement items"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "reasonably acceptable to the Administrative Agent and based upon reasonable assumptions Indebtedness incurred or repaid"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition leverage ratio increase 0.50 elect"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "VREX",
+      "group": "edge",
+      "title": "Varex Imaging, Section 6.12(a), table with step-downs",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0502,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.12(a)",
+            "max_at_test": 4.25,
+            "schedule": [
+              {
+                "through": "2027-09-30",
+                "max": 4.25
+              },
+              {
+                "through": "2028-09-30",
+                "max": 4.0
+              },
+              {
+                "through": null,
+                "max": 3.75
+              }
+            ],
+            "election": {
+              "step": 0.5
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 100000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Acquisition holiday: if a Permitted Acquisition with total consideration of at least $125,000,000 is consummated in a quarter, the maximum goes up by 0.50x for that quarter and the next three quarters. The borrower chooses whether signing or closing counts as consummation. The maximum can never be above 4.50:1.00, so at the 4.25x level the increase is only 0.25x.",
+              "The schedule gives month names only ('Closing Date to September, 2027', and so on). I took these to mean the quarter-ends 2027-09-30 and 2028-09-30.",
+              "Cash netting: unrestricted cash and Cash Equivalents of the Parent Borrower and Loan Parties count only up to $100,000,000. Starting 90 days after the Closing Date, an account counts only if it is under the Administrative Agent's control or held with a Cash Management Bank.",
+              "EBITDA add-backs: clause (13) restructuring and cost-savings costs and clause (14) projected run-rate cost savings and synergies are together capped at 20% of Consolidated Adjusted EBITDA. Clause (23) also allows an uncapped add-back for unusual or non-recurring items."
+            ],
+            "evidence": {
+              "covenant": "The Parent Borrower shall not permit the Consolidated Total Net Leverage Ratio, on the last day of any Fiscal Quarter, to be greater than the ratio set forth below opposite such Fiscal Quarter: Fiscal Quarters Ending Maximum Consolidated Total Net Leverage Ratio Closing Date to September, 2027 4.25:1.00 December, 2027 to September, 2028 4.00:1.00 December, 2028 and thereafter 3.75:1.00",
+              "cash": "minus (b) the lesser of (i) the aggregate amount of Unrestricted cash and Cash Equivalents held by the Parent Borrower and the Loan Parties in one or more deposit, investment, commodities or similar accounts",
+              "cost_savings": "plus (14) pro forma \"run rate\" cost savings, operating expense reductions and synergies (including post-acquisition price or administration fee increases) related to acquisitions, dispositions and other specified transactions",
+              "election": "the applicable Maximum Consolidated Total Net Leverage Ratio for that Fiscal Quarter and for the immediately succeeding three (3) Fiscal Quarters shall be 0.50:1.00 greater than the level otherwise applicable pursuant to this Section 6.12(a); provided further that in no event shall the applicable Maximum Consolidated Total Net Leverage Ratio exceed 4.50:1.00."
+            },
+            "unverified_quotes": [],
+            "guard_problems": [
+              "cash quote does not state the dollar figure"
+            ],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 20877,
+              "output_tokens": 1561,
+              "turns": 4,
+              "latency_s": 12.56,
+              "cost_usd": 0.11473,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.12"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Indebtedness"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.051,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.12(a)",
+            "max_at_test": 4.25,
+            "schedule": [
+              {
+                "through": "2027-09-30",
+                "max": 4.25
+              },
+              {
+                "through": "2028-09-30",
+                "max": 4.0
+              },
+              {
+                "through": null,
+                "max": 3.75
+              }
+            ],
+            "election": {
+              "step": 0.5
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 100000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Acquisition step-up: +0.50x for the quarter in which a Permitted Acquisition with total consideration >= $125,000,000 is consummated (signing or closing, at borrower's option) and the next three quarters, but the maximum cannot exceed 4.50:1.00. At the 4.25x level in effect on 2026-09-30, the step-up is limited to +0.25x (to 4.50x), not the full +0.50x.",
+              "Schedule periods are stated by month only ('Closing Date to September, 2027', 'December, 2027 to September, 2028', 'December, 2028 and thereafter'); quarter-end dates are inferred as 9/30 and 12/31. Confirm the fiscal quarter-ends.",
+              "Cash netting: unrestricted cash and Cash Equivalents of the Parent Borrower and Loan Parties only, netted up to $100,000,000. Starting 90 days after the Closing Date, accounts count only if they are under the Administrative Agent's control or held with a Cash Management Bank.",
+              "EBITDA add-backs: clause (14) allows run-rate cost savings and synergies from actions taken or expected within 12 months. Clauses (13) and (14) combined are capped at 20% of Consolidated Adjusted EBITDA. Clause (23) adds back unusual or non-recurring items with no cap."
+            ],
+            "evidence": {
+              "covenant": "The Parent Borrower shall not permit the Consolidated Total Net Leverage Ratio, on the last day of any Fiscal Quarter, to be greater than the ratio set forth below opposite such Fiscal Quarter: Fiscal Quarters Ending Maximum Consolidated Total Net Leverage Ratio Closing Date to September, 2027 4.25:1.00 December, 2027 to September, 2028 4.00:1.00 December, 2028 and thereafter 3.75:1.00",
+              "cash": "minus (b) the lesser of (i) the aggregate amount of Unrestricted cash and Cash Equivalents held by the Parent Borrower and the Loan Parties in one or more deposit, investment, commodities or similar accounts",
+              "cost_savings": "pro forma \"run rate\" cost savings, operating expense reductions and synergies (including post-acquisition price or administration fee increases) related to acquisitions, dispositions and other specified transactions",
+              "election": "the applicable Maximum Consolidated Total Net Leverage Ratio for that Fiscal Quarter and for the immediately succeeding three (3) Fiscal Quarters shall be 0.50:1.00 greater than the level otherwise applicable pursuant to this Section 6.12(a); provided further that in no event shall the applicable Maximum Consolidated Total Net Leverage Ratio exceed 4.50:1.00."
+            },
+            "unverified_quotes": [],
+            "guard_problems": [
+              "cash quote does not state the dollar figure"
+            ],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 20877,
+              "output_tokens": 1652,
+              "turns": 4,
+              "latency_s": 13.27,
+              "cost_usd": 0.11655,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.12"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Indebtedness"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0491,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "6.12(a)",
+            "max_at_test": 4.25,
+            "schedule": [
+              {
+                "through": "2027-09-30",
+                "max": 4.25
+              },
+              {
+                "through": "2028-09-30",
+                "max": 4.0
+              },
+              {
+                "through": null,
+                "max": 3.75
+              }
+            ],
+            "election": {
+              "step": 0.5
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 100000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Acquisition holiday: in the quarter a Permitted Acquisition with total consideration of at least $125,000,000 is consummated (signing or closing, at borrower's option), and the next 3 quarters, the maximum goes up by 0.50x. The maximum can never exceed 4.50:1.00, so at the 4.25x level the step-up adds only 0.25x.",
+              "Cash netting is limited to the lesser of unrestricted cash and Cash Equivalents and $100,000,000. Starting 90 days after the Closing Date, only cash in accounts under the Administrative Agent's control or held at a Cash Management Bank counts. Only cash held by the Parent Borrower and the Loan Parties counts.",
+              "The run-rate cost savings and synergies add-back (clause 14) is projected 12 months out. Together with the restructuring and similar charges in clause 13, it is capped at 20% of Consolidated Adjusted EBITDA. Clause 23 also adds back unusual or non-recurring items with no cap.",
+              "The schedule labels quarters by month ('Closing Date to September, 2027'). I assumed they are calendar fiscal quarter-ends; confirm the borrower's Fiscal Quarter dates."
+            ],
+            "evidence": {
+              "covenant": "The Parent Borrower shall not permit the Consolidated Total Net Leverage Ratio, on the last day of any Fiscal Quarter, to be greater than the ratio set forth below opposite such Fiscal Quarter: Fiscal Quarters Ending Maximum Consolidated Total Net Leverage Ratio Closing Date to September, 2027 4.25:1.00 December, 2027 to September, 2028 4.00:1.00 December, 2028 and thereafter 3.75:1.00",
+              "cash": "minus (b) the lesser of (i) the aggregate amount of Unrestricted cash and Cash Equivalents held by the Parent Borrower and the Loan Parties in one or more deposit, investment, commodities or similar accounts",
+              "cost_savings": "pro forma \"run rate\" cost savings, operating expense reductions and synergies (including post-acquisition price or administration fee increases) related to acquisitions, dispositions and other specified transactions",
+              "election": "the applicable Maximum Consolidated Total Net Leverage Ratio for that Fiscal Quarter and for the immediately succeeding three (3) Fiscal Quarters shall be 0.50:1.00 greater than the level otherwise applicable pursuant to this Section 6.12(a); provided further that in no event shall the applicable Maximum Consolidated Total Net Leverage Ratio exceed 4.50:1.00."
+            },
+            "unverified_quotes": [],
+            "guard_problems": [
+              "cash quote does not state the dollar figure"
+            ],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 20877,
+              "output_tokens": 1576,
+              "turns": 4,
+              "latency_s": 12.7,
+              "cost_usd": 0.11503,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "6.12"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Indebtedness"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Adjusted EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ENS",
+      "group": "routine",
+      "title": "EnerSys, Section 7.09",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0554,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.09",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": {
+              "max": 4.5
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "The document is a merged redline (Sixth Amendment conformed copy): in Section 7.09 deleted and inserted text are run together (e.g. 'TheCommencing', 'Section 7.094.00 to 1.00'). The amended text appears to start testing with the fiscal quarter ending closest to September 30, 2025 at a flat 4.00x. The deleted Third Amendment step-down (4.25x through Q2 FY2024, then 4.00x) no longer applies. Both versions give 4.00x at the 2026-09-30 test date.",
+              "Leverage Increase Period: after a Qualified Acquisition, the maximum rises to 4.50x for 4 fiscal quarters. Only two such periods are allowed after the Sixth Amendment Effective Date. Check whether any period is active at the test date.",
+              "Cash netting: Unrestricted Cash (cash and Cash Equivalents that are not Restricted) of the Credit Parties and Foreign Subsidiaries is netted with no dollar cap. It is subject to Section 1.03(a): proceeds of newly incurred debt do not count in pro forma calculations.",
+              "Cost savings and synergies from Acquisitions (clause (vii)) are capped. Together with clauses (vi) and (viii), they cannot exceed 25% of Consolidated EBITDA before these add-backs. The savings must be realized within 4 fiscal quarters and be reasonably identifiable and factually supportable.",
+              "Consolidated Debt includes Receivables/Foreign Receivables Indebtedness only above $150,000,000. Excluded Securitization Transactions are not counted."
+            ],
+            "evidence": {
+              "covenant": "TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company's 2024 fiscal year to be greater than 4.25 to 1.00 and (ii) on the last day of any fiscal quarter of the Company ending thereafter to be greater than 4.00 to 1.00",
+              "cash": "minus (b) the aggregate amount of Unrestricted Cash of the Credit Parties and the Foreign Subsidiaries at such time to the extent same would be reflected on a consolidated balance sheet of the Company if same were prepared on such date",
+              "cost_savings": "the amount of cost savings and synergies projected by the Company in good faith to be realized as a result of any Acquisition permitted hereunder within the first four consecutive fiscal quarters following the consummation of such Acquisition",
+              "election": "for each of the four (4) fiscal quarters immediately following a Qualified Acquisition, commencing with the fiscal quarter in which such Qualified Acquisition was consummated (such period of increase, the \"Leverage Increase Period\"), the required ratio set forth above shall be increased to 4.50 to 1.00"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 62003,
+              "output_tokens": 1899,
+              "turns": 8,
+              "latency_s": 16.57,
+              "cost_usd": 0.28599,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Financial Covenants Consolidated Total Net Leverage Ratio as of the end of any fiscal quarter"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.09"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Debt"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "1.03"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0525,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.09",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": {
+              "max": 4.5
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "The agreement text is a conformed/blackline copy with deleted and inserted text run together (e.g., 'TheCommencing', 'anyeach', 'Section 7.094.00 to 1.00', Maturity Date 'September 30, 20262030'). Section 7.09 seems to be amended to be tested starting with the fiscal quarter ending closest to September 30, 2025 at a flat 4.00x; the old 4.25x step through Q2 FY2024 appears to be deleted text. Either way, 4.00x applies at the 2026-09-30 test. Confirm against a clean execution copy.",
+              "Leverage Increase Period: 4.50x for four fiscal quarters starting with the quarter a Qualified Acquisition closes (consideration over $250mm plus a Qualified Acquisition Election Certificate). It can be used at most twice after the Sixth Amendment Effective Date. Check whether one is active or already used at the test date.",
+              "Cash netting: Unrestricted Cash of the Credit Parties and Foreign Subsidiaries is netted with no dollar cap. Under Section 1.03(a), proceeds of newly incurred debt are excluded when the pro forma test is run for that incurrence.",
+              "Debt includes receivables/foreign receivables indebtedness only above $150mm. Excluded Securitization Transactions are carved out.",
+              "The cost savings/synergies addback (clause (vii)) applies only to Acquisitions and must be realized within 4 quarters. It shares a combined 25% of EBITDA cap with clauses (vi) and (viii). The EBITDA clause numbering is also garbled by the blackline ('(xiiixi )').",
+              "Interest coverage covenant in 7.08: minimum 3.00x."
+            ],
+            "evidence": {
+              "covenant": "(ii) on the last day of any fiscal quarter of the Company ending thereafter to be greater than 4.00 to 1.00",
+              "cash": "minus (b) the aggregate amount of Unrestricted Cash of the Credit Parties and the Foreign Subsidiaries at such time to the extent same would be reflected on a consolidated balance sheet of the Company if same were prepared on such date",
+              "cost_savings": "(vii) the amount of cost savings and synergies projected by the Company in good faith to be realized as a result of any Acquisition permitted hereunder within the first four consecutive fiscal quarters following the consummation of such Acquisition",
+              "election": "the required ratio set forth above shall be increased to 4.50 to 1.00; provided, further that (A) there shall only be two (2) Leverage Increase Periods during the term of this Agreement following the Sixth Amendment Effective Date"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 51319,
+              "output_tokens": 1850,
+              "turns": 7,
+              "latency_s": 15.75,
+              "cost_usd": 0.24228,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.08"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.09"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Qualified Acquisition"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Debt"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "1.03"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0541,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.09",
+            "max_at_test": 4.0,
+            "schedule": null,
+            "election": {
+              "max": 4.5
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "The agreement text is a blackline/conformed copy where deleted and inserted text run together (e.g., 'TheCommencing', 'anyeach', 'Section 7.094.00 to 1.00'). It reads as amended (Sixth Amendment): tested starting with the fiscal quarter ending closest to Sept 30, 2025, with a flat 4.00x maximum; the 4.25x level through Q2 FY2024 looks like deleted text. Check this against the clean conformed copy.",
+              "Leverage Increase Period: after a Qualified Acquisition, the maximum rises to 4.50x for 4 fiscal quarters, starting with the quarter the acquisition closes. Only two such periods are allowed after the Sixth Amendment Effective Date. Check whether one is in effect at 9/30/2026 (fiscal quarter ending closest to that date).",
+              "Cash netting: Consolidated Debt subtracts all Unrestricted Cash of Credit Parties and Foreign Subsidiaries, with no dollar cap. Under Section 1.03(a), proceeds of debt being incurred are not counted as Unrestricted Cash in pro forma tests.",
+              "Cost savings/synergies add-back (clause (vii)) applies only to Acquisitions and only for savings expected within 4 quarters. Together with clauses (vi) and (viii) it is capped at 25% of Consolidated EBITDA (before add-backs).",
+              "Receivables Indebtedness above $150,000,000 counts in Consolidated Debt; Excluded Securitization Transactions are excluded."
+            ],
+            "evidence": {
+              "covenant": "TheCommencing with the fiscal quarter ending closest to September 30, 2025, the Company will not permit the Consolidated Total Net Leverage Ratio (i) on the last day of anyeach fiscal quarter of the Company ending during the period from the Third Amendment Effective Date to and including the date that is the last day of the second fiscal quarter of the Company's 2024 fiscal year to be greater than 4.25 to 1.00 and (ii) on the last day of any fiscal quarter of the Company ending thereafter to be greater than 4.00 to 1.00",
+              "cash": "minus (b) the aggregate amount of Unrestricted Cash of the Credit Parties and the Foreign Subsidiaries at such time to the extent same would be reflected on a consolidated balance sheet of the Company if same were prepared on such date",
+              "cost_savings": "the amount of cost savings and synergies projected by the Company in good faith to be realized as a result of any Acquisition permitted hereunder within the first four consecutive fiscal quarters following the consummation of such Acquisition",
+              "election": "provided, that for each of the four (4) fiscal quarters immediately following a Qualified Acquisition, commencing with the fiscal quarter in which such Qualified Acquisition was consummated (such period of increase, the \"Leverage Increase Period\"), the required ratio set forth above shall be increased to 4.50 to 1.00"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 36978,
+              "output_tokens": 1902,
+              "turns": 5,
+              "latency_s": 15.98,
+              "cost_usd": 0.18595,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Financial Covenants Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Debt"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.09"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.08"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "1.03"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "RDW",
+      "group": "edge",
+      "title": "Redwire, Section 7.11, table with a \"3:25\" typo and a malformed cash cap",
+      "runs": [
+        {
+          "run": 1,
+          "passed": false,
+          "failed_checks": [
+            "step_downs"
+          ],
+          "error": "",
+          "latency_s": 0.0551,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read [('2026-03-31', 3.25), ('2026-06-30', 3.25), ('2026-09-30', 2.75), ('2026-12-31', 2.75), (None, 2.5)]"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11",
+            "max_at_test": 2.75,
+            "schedule": [
+              {
+                "through": "2026-03-31",
+                "max": 3.25
+              },
+              {
+                "through": "2026-06-30",
+                "max": 3.25
+              },
+              {
+                "through": "2026-09-30",
+                "max": 2.75
+              },
+              {
+                "through": "2026-12-31",
+                "max": 2.75
+              },
+              {
+                "through": null,
+                "max": 2.5
+              }
+            ],
+            "election": null,
+            "cash": {
+              "kind": "ambiguous",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Qualified Cash cap is written as \"$10,000,0000\", which is malformed. It could mean $10,000,000 or $100,000,000. Confirm with the agent or counsel. Cash netting is marked ambiguous.",
+              "Qualified Cash has a one-time cap of $30,000,000 for the fiscal quarter ended June 30, 2026. It does not apply to the September 30, 2026 test date.",
+              "The March 31, 2026 level in the 7.11 table is written as \"3:25:1.00\", a typo. It is probably 3.25:1.00 but does not affect the test date.",
+              "The section heading text runs 'Section 7.11 Maximum Consolidated Total Net Leverage Ratio. Section 7.12 Subject to Section 8.04...'. This looks like a numbering or formatting error. 7.11 is cited as the covenant because other sections cross-refer to it.",
+              "Testing starts with the first fiscal quarter after the Restatement Effective Date. Confirm that date so you know when testing begins.",
+              "The covenant is subject to the Section 8.04 equity cure.",
+              "The EBITDA run-rate cost savings and synergies addback in clause (vii)(B) has no dollar or percentage cap in the text read. It has a 24-month realization window and requires an officer's certificate.",
+              "malformed dollar figure in the cash definition: $10,000,0000"
+            ],
+            "evidence": {
+              "covenant": "Test Period Ending Maximum Consolidated Total Net Leverage Ratio March 31, 2026 3:25:1.00 June 30, 2026 3.25:1.00 September 30, 2026 2.75:1.00 December 31, 2026 2.75:1.00 March 31, 2027 and thereafter 2.50:1.00",
+              "cash": "an amount equal to the aggregate amount of cash and Cash Equivalents (other than Restricted Cash) of the Loan Parties on such date in an amount not to exceed $10,000,0000; provided, that, notwithstanding the foregoing for the fiscal quarter ended June 30, 2026, the aggregate amount of cash and Cash Equivalents shall not exceed $30,000,000.",
+              "cost_savings": "the \"run rate\" amount of cost savings, operating expense reductions, other operating improvements and cost synergies (which shall not include revenue synergies or revenue enhancements) projected by the Lead Borrower in good faith to be realizable in connection with the Transactions or any Specified Transaction"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 23953,
+              "output_tokens": 1706,
+              "turns": 4,
+              "latency_s": 13.7,
+              "cost_usd": 0.12993,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Debt"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Qualified Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase maximum Consolidated Total Net Leverage Ratio election"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": false,
+          "failed_checks": [
+            "step_downs"
+          ],
+          "error": "",
+          "latency_s": 0.0525,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "fail",
+              "reason": "read [('2026-03-31', 3.25), ('2026-06-30', 3.25), ('2026-09-30', 2.75), ('2026-12-31', 2.75), (None, 2.5)]"
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11",
+            "max_at_test": 2.75,
+            "schedule": [
+              {
+                "through": "2026-03-31",
+                "max": 3.25
+              },
+              {
+                "through": "2026-06-30",
+                "max": 3.25
+              },
+              {
+                "through": "2026-09-30",
+                "max": 2.75
+              },
+              {
+                "through": "2026-12-31",
+                "max": 2.75
+              },
+              {
+                "through": null,
+                "max": 2.5
+              }
+            ],
+            "election": null,
+            "cash": {
+              "kind": "ambiguous",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Qualified Cash cap is malformed: '$10,000,0000' (could be meant as $10,000,000 or $100,000,000). Confirm the intended figure with counsel or the agent. There is a separate $30,000,000 cap that applies only to the fiscal quarter ended June 30, 2026.",
+              "The March 31, 2026 level is written '3:25:1.00' (colon typo). It is read as 3.25:1.00.",
+              "Section heading numbering is garbled: 'Section 7.11Maximum Consolidated Total Net Leverage Ratio. Section 7.12 Subject to Section 8.04...'. Elsewhere the agreement cites the covenant as Section 7.11 (and 7.11(a) in Section 8.04).",
+              "The covenant is tested starting with the first fiscal quarter after the Restatement Effective Date. Confirm that date so you know whether the 2026 levels apply.",
+              "The covenant is subject to the Section 8.04 equity cure.",
+              "Run-rate cost savings and synergies addback (clause (vii)(B)) has no dollar cap or percentage cap. Savings must be realizable within 24 months and certified by a Responsible Officer.",
+              "malformed dollar figure in the cash definition: $10,000,0000"
+            ],
+            "evidence": {
+              "covenant": "permit the Consolidated Total Net Leverage Ratio as of the last day of any Test Period commencing with the first fiscal quarter after the Restatement Effective Date to be greater than the maximum ratio set forth opposite such day in the table below: Test Period Ending Maximum Consolidated Total Net Leverage Ratio March 31, 2026 3:25:1.00 June 30, 2026 3.25:1.00 September 30, 2026 2.75:1.00 December 31, 2026 2.75:1.00 March 31, 2027 and thereafter 2.50:1.00",
+              "cash": "\"Qualified Cash\" means, as of any date of determination, an amount equal to the aggregate amount of cash and Cash Equivalents (other than Restricted Cash) of the Loan Parties on such date in an amount not to exceed $10,000,0000; provided, that, notwithstanding the foregoing for the fiscal quarter ended June 30, 2026, the aggregate amount of cash and Cash Equivalents shall not exceed $30,000,000.",
+              "cost_savings": "the \"run rate\" amount of cost savings, operating expense reductions, other operating improvements and cost synergies (which shall not include revenue synergies or revenue enhancements) projected by the Lead Borrower in good faith to be realizable"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 24630,
+              "output_tokens": 1630,
+              "turns": 4,
+              "latency_s": 13.11,
+              "cost_usd": 0.13112,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Financial Covenant permit the Consolidated Total Net Leverage Ratio as of the last day of any Test Period"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Qualified Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition increase maximum Consolidated Total Net Leverage Ratio election"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0519,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11",
+            "max_at_test": 2.75,
+            "schedule": [
+              {
+                "through": "2026-06-30",
+                "max": 3.25
+              },
+              {
+                "through": "2026-12-31",
+                "max": 2.75
+              },
+              {
+                "through": null,
+                "max": 2.5
+              }
+            ],
+            "election": null,
+            "cash": {
+              "kind": "ambiguous",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Qualified Cash cap is malformed: '$10,000,0000' (could be $10,000,000 or $100,000,000). Confirm with the agent or counsel. There is also a one-off $30,000,000 cap for the quarter ended June 30, 2026, which does not apply to the 9/30/2026 test.",
+              "The March 31, 2026 level reads '3:25:1.00', which looks like a typo for 3.25:1.00.",
+              "Section numbering is odd: the heading reads 'Section 7.11 Maximum Consolidated Total Net Leverage Ratio. Section 7.12 Subject to Section 8.04...'. Section 7.02 cross-references Section 7.11 as the covenant.",
+              "Covenant is subject to Section 8.04 (likely an equity cure). Not reviewed.",
+              "No acquisition holiday or step-up election found.",
+              "Cost-savings addback under clause (vii)(B) requires a certificate and realization within 24 months. No percentage cap was seen in the excerpt read; check the rest of the definition for a cap.",
+              "malformed dollar figure in the cash definition: $10,000,0000"
+            ],
+            "evidence": {
+              "covenant": "permit the Consolidated Total Net Leverage Ratio as of the last day of any Test Period commencing with the first fiscal quarter after the Restatement Effective Date to be greater than the maximum ratio set forth opposite such day in the table below: Test Period Ending Maximum Consolidated Total Net Leverage Ratio March 31, 2026 3:25:1.00 June 30, 2026 3.25:1.00 September 30, 2026 2.75:1.00 December 31, 2026 2.75:1.00 March 31, 2027 and thereafter 2.50:1.00",
+              "cash": "\"Qualified Cash\" means, as of any date of determination, an amount equal to the aggregate amount of cash and Cash Equivalents (other than Restricted Cash) of the Loan Parties on such date in an amount not to exceed $10,000,0000; provided, that, notwithstanding the foregoing for the fiscal quarter ended June 30, 2026, the aggregate amount of cash and Cash Equivalents shall not exceed $30,000,000.",
+              "cost_savings": "the \"run rate\" amount of cost savings, operating expense reductions, other operating improvements and cost synergies (which shall not include revenue synergies or revenue enhancements) projected by the Lead Borrower in good faith to be realizable"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 36730,
+              "output_tokens": 1588,
+              "turns": 5,
+              "latency_s": 13.67,
+              "cost_usd": 0.17868,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Consolidated Total Net Leverage Ratio shall not exceed"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Financial Covenant Consolidated Total Net Leverage Ratio as of the last day of any Test Period to be greater than"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Qualified Cash"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Material Acquisition elect increase maximum Consolidated Total Net Leverage Ratio"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "OIS",
+      "group": "edge",
+      "title": "Oil States, Section 9.13(a), cash cap only while loans are outstanding",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.042,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.13(a)",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": {
+              "max": 3.25
+            },
+            "cash": {
+              "kind": "conditional_cap",
+              "usd": 50000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Cash netting cap of $50,000,000 applies only if any Loan is outstanding on the determination date; if no Loan is outstanding, all Unrestricted Cash and Cash Equivalents net without a cap.",
+              "Leverage Ratio Increase to 3.25x is available only after the Borrower issues at least $100,000,000 of senior unsecured notes under Section 9.1(p) after the Closing Date and gives prior written notice. It stays in effect until senior unsecured notes outstanding drop below $75,000,000. While it is in effect, a 2.00x Consolidated Senior Secured Net Leverage Ratio covenant also applies (9.13(b)). Confirm whether it has been elected as of 2026-09-30.",
+              "Section 9.13(a) has a drafting error: the sub-clauses are numbered (i) and (i).",
+              "The Consolidated EBITDA definition has no projected cost savings or synergies addback. Pro Forma Basis includes only actual Acquired EBITDA. Permitted Acquisition transaction costs can be added back, capped at $5,000,000 per acquisition and $10,000,000 per trailing twelve months."
+            ],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1.00.",
+              "cash": "(A) if any Loan is outstanding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000 or (B) if no Loan is outstanding on such date, all Unrestricted Cash and Cash Equivalents on such date",
+              "cost_savings": "based on the actual Acquired EBITDA of such acquired entity or business for such period",
+              "election": "increase the required Consolidated Total Net Leverage Ratio pursuant to this Section 9.13(a) to 3.25 to 1.00"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 29332,
+              "output_tokens": 1286,
+              "turns": 5,
+              "latency_s": 10.88,
+              "cost_usd": 0.14305,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.13"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "cost savings synergies"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0425,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.13(a)",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": {
+              "max": 3.25
+            },
+            "cash": {
+              "kind": "conditional_cap",
+              "usd": 50000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Cash netting cap of $50,000,000 applies only if any Loan is outstanding on the test date; if no Loan is outstanding, all Unrestricted Cash and Cash Equivalents net with no cap.",
+              "Unrestricted Cash and Cash Equivalents includes 100% of US-held cash of Borrower and Domestic Subsidiaries plus up to $25,000,000 of other (e.g., foreign) cash; must be unrestricted and excludes concurrently incurred debt proceeds.",
+              "Leverage Ratio Increase to 3.25x is available only if Borrower has issued >= $100,000,000 of senior unsecured notes under 9.1(p) after Closing Date and gives prior written notice; it stays in effect until outstanding senior unsecured notes fall below $75,000,000. While in effect, 9.13(b) Senior Secured Net Leverage max 2.00x also applies. Confirm whether the election has been made as of 2026-09-30.",
+              "Drafting typo in 9.13(a): sub-clauses numbered '(i)' twice ('(i) be applicable ... and (i) remain in effect').",
+              "Consolidated EBITDA has no projected cost savings/synergies addback; Pro Forma Basis covers only actual Acquired/Disposed EBITDA. Acquisition transaction costs addback capped at $5,000,000 per acquisition / $10,000,000 per TTM."
+            ],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1.00.",
+              "cash": "(A) if any Loan is outstanding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000 or (B) if no Loan is outstanding on such date, all Unrestricted Cash and Cash Equivalents on such date",
+              "election": "then the Borrower may, at its election, in connection with such issuance and upon prior written notice to the Administrative Agent, increase the required Consolidated Total Net Leverage Ratio pursuant to this Section 9.13(a) to 3.25 to 1.00",
+              "cost_savings": "(vii) transaction costs associated with any Permitted Acquisition in an aggregate amount not to exceed (A) $5,000,000 for any such Acquisition or (B) $10,000,000 for any trailing twelve month period"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 29428,
+              "output_tokens": 1503,
+              "turns": 5,
+              "latency_s": 12.55,
+              "cost_usd": 0.14777,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.13"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash and Cash Equivalents"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0425,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "9.13(a)",
+            "max_at_test": 2.5,
+            "schedule": null,
+            "election": {
+              "max": 3.25
+            },
+            "cash": {
+              "kind": "conditional_cap",
+              "usd": 50000000
+            },
+            "cost_savings_addback": false,
+            "needs_review": [
+              "Cash netting cap of $50,000,000 applies only if any Loan is outstanding on the test date; if no Loan is outstanding, all Unrestricted Cash and Cash Equivalents nets with no cap.",
+              "Unrestricted Cash and Cash Equivalents includes 100% of US-held cash of Borrower and Domestic Subsidiaries plus up to $25,000,000 of other cash; it excludes restricted cash and the proceeds of debt incurred at about the same time.",
+              "Leverage Ratio Increase to 3.25x is available only if the Borrower issues at least $100,000,000 of senior unsecured notes permitted under Section 9.1(p) after the Closing Date and gives notice. It lasts until the first quarter in which outstanding senior unsecured notes fall below $75,000,000. Confirm whether it has been elected as of 9/30/2026. While it is in effect, the 2.00x senior secured net leverage covenant in 9.13(b) also applies.",
+              "Section 9.13(a) labels two sub-clauses '(i)', which is a numbering typo with no substantive effect.",
+              "Consolidated EBITDA has no projected cost savings or synergies add-back. Pro Forma Basis counts only the actual Acquired EBITDA of acquired businesses. Permitted Acquisition transaction costs add-back is capped at $5,000,000 per acquisition and $10,000,000 per trailing twelve months."
+            ],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter, permit the Consolidated Total Net Leverage Ratio to be greater than 2.50 to 1.00.",
+              "cash": "(A) if any Loan is outstanding on such date, Unrestricted Cash and Cash Equivalents on such date in an aggregate principal amount not to exceed $50,000,000 or (B) if no Loan is outstanding on such date, all Unrestricted Cash and Cash Equivalents on such date",
+              "cost_savings": "based on the actual Acquired EBITDA of such acquired entity or business for such period (including the portion thereof occurring prior to such acquisition)",
+              "election": "increase the required Consolidated Total Net Leverage Ratio pursuant to this Section 9.13(a) to 3.25 to 1.00, which increase (the \"Leverage Ratio Increase\") shall (i) be applicable beginning with the fiscal quarter in which such issuance has occurred"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 21944,
+              "output_tokens": 1486,
+              "turns": 4,
+              "latency_s": 11.72,
+              "cost_usd": 0.1175,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "9.13"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Pro Forma Basis"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash and Cash Equivalents"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "CRSR",
+      "group": "routine",
+      "title": "Corsair Gaming, Section 7.11(b)",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0416,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11(b)",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": {
+              "max": 3.5
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 75000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Leverage Increase Period (3.50x for 4 fiscal quarters after a Qualified Acquisition) has conditions: no increase before the Compliance Certificate for FQ ending 6/30/2025 shows 3.00x or less; two consecutive quarters at 3.00x or less between increase periods; at most 3 increase periods in total; applies only to the covenant. Check whether a Qualified Acquisition has occurred so that 3.50x applies at 9/30/2026.",
+              "The $75M Unrestricted Cash cap does not apply to Net Cash Proceeds of Permitted Convertible Indebtedness, but only when calculating the Applicable Rate (for up to 12 months). It still applies to the covenant.",
+              "Escrowed proceeds of debt raised for a pending Permitted Acquisition or a refinancing can count as Unrestricted Cash. Section 1.03(d) excludes cash proceeds of debt being incurred from netting in incurrence-based tests.",
+              "Only domestic cash of Loan Parties counts as Unrestricted Cash.",
+              "Run-rate cost savings/synergies addback (a)(iv), together with (a)(v) and (a)(vi), is capped at 20% of Consolidated EBITDA. Savings must be realized within 12 months, or 18 months for acquisitions costing more than $150M, and need an officer's certificate."
+            ],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1.00",
+              "election": "the maximum Consolidated Total Net Leverage Ratio permitted pursuant to this Section 7.11(b) shall be increased to 3.50 to 1.00 (a \"Leverage Increase Period\")",
+              "cash": "\"Unrestricted Cash\" means the aggregate amount of unrestricted cash and Cash Equivalents of the Loan Parties maintained in domestic accounts, not to exceed (other than, solely for purposes of calculating the Consolidated Total Net Leverage Ratio solely for purposes of determining the Applicable Rate for a period not to exceed twelve (12) months from the incurrence thereof, any such cash representing Net Cash Proceeds from the incurrence of Permitted Convertible Indebtedness to the extent such Permitted Convertible Indebtedness remains outstanding) $75,000,000 in the aggregate",
+              "cost_savings": "the amount of net \"run rate\" cost savings, operating expense reductions and synergies for such period projected by the Borrower in good faith to be realized as a result of actions which have been taken, which are committed to be taken or which the Borrower expects to be taken"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 15008,
+              "output_tokens": 1501,
+              "turns": 3,
+              "latency_s": 11.85,
+              "cost_usd": 0.09005,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.042,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11(b)",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": {
+              "max": 3.5
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 75000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Leverage Increase Period (3.50x for 4 quarters after a Qualified Acquisition): needs a compliance certificate for Q2 2025 showing 3.00x or less first; needs two consecutive quarters at 3.00x or less between increase periods; a maximum of 3 increase periods; applies only to the covenant. Check whether one is active at 9/30/2026.",
+              "Unrestricted Cash cap of $75M carve-out: Net Cash Proceeds of Permitted Convertible Indebtedness are excluded from the cap for up to 12 months, but only when calculating the ratio for the Applicable Rate. This does not apply to the covenant.",
+              "Unrestricted Cash covers Loan Parties only and domestic accounts only. Escrowed proceeds for pending acquisitions or refinancings can still count.",
+              "Section 1.03: cash proceeds of debt being incurred are excluded from netting when testing that incurrence.",
+              "Cost savings/synergies add-back (a)(iv) has a 12-month realization window (18 months for acquisitions over $150M). Together with (a)(v) and (a)(vi), it is capped at 20% of EBITDA before add-backs."
+            ],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1.00",
+              "election": "the maximum Consolidated Total Net Leverage Ratio permitted pursuant to this Section 7.11(b) shall be increased to 3.50 to 1.00 (a \"Leverage Increase Period\")",
+              "cash": "\"Unrestricted Cash\" means the aggregate amount of unrestricted cash and Cash Equivalents of the Loan Parties maintained in domestic accounts, not to exceed (other than, solely for purposes of calculating the Consolidated Total Net Leverage Ratio solely for purposes of determining the Applicable Rate for a period not to exceed twelve (12) months from the incurrence thereof, any such cash representing Net Cash Proceeds from the incurrence of Permitted Convertible Indebtedness to the extent such Permitted Convertible Indebtedness remains outstanding) $75,000,000 in the aggregate",
+              "cost_savings": "the amount of net \"run rate\" cost savings, operating expense reductions and synergies for such period projected by the Borrower in good faith to be realized as a result of actions which have been taken, which are committed to be taken or which the Borrower expects to be taken"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 15008,
+              "output_tokens": 1436,
+              "turns": 3,
+              "latency_s": 11.39,
+              "cost_usd": 0.08875,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0447,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "7.11(b)",
+            "max_at_test": 3.0,
+            "schedule": null,
+            "election": {
+              "max": 3.5
+            },
+            "cash": {
+              "kind": "cap",
+              "usd": 75000000
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Leverage Increase Period: max rises to 3.50x for the four fiscal quarters starting with the quarter a Qualified Acquisition closes. This requires a prior Compliance Certificate showing \u22643.00x for Q2 2025, then two consecutive quarters at \u22643.00x before another increase, and at most three increases. Check whether a Qualified Acquisition closed in or before the quarter ending 2026-09-30, because that would make the limit 3.50x.",
+              "Unrestricted Cash is capped at $75,000,000 and covers only Loan Parties' cash in domestic accounts. Net Cash Proceeds of Permitted Convertible Indebtedness are carved out of the cap for up to 12 months, but only when the ratio is used to set the Applicable Rate, not for the covenant. Escrowed proceeds held for acquisitions or refinancings can still count as Unrestricted Cash.",
+              "Section 1.03 excludes the cash proceeds of newly incurred debt from netting for ratio-based basket tests. This does not apply to the maintenance covenant itself.",
+              "Run-rate cost savings and synergies (clause (a)(iv)) are added back only within 12 months of the action (18 months for acquisitions over $150M) and require an officer's certificate. The combined add-back under (a)(iv), (a)(v) and (a)(vi) is capped at 20% of pre-add-back Consolidated EBITDA.",
+              "The minimum Consolidated Interest Coverage Ratio covenant in 7.11(a) is 3.00x."
+            ],
+            "evidence": {
+              "covenant": "Permit the Consolidated Total Net Leverage Ratio as of the end of any Measurement Period ending as of the end of any fiscal quarter of the Borrower to be greater than 3.00 to 1.00",
+              "cash": "\"Unrestricted Cash\" means the aggregate amount of unrestricted cash and Cash Equivalents of the Loan Parties maintained in domestic accounts, not to exceed (other than, solely for purposes of calculating the Consolidated Total Net Leverage Ratio solely for purposes of determining the Applicable Rate for a period not to exceed twelve (12) months from the incurrence thereof, any such cash representing Net Cash Proceeds from the incurrence of Permitted Convertible Indebtedness to the extent such Permitted Convertible Indebtedness remains outstanding) $75,000,000 in the aggregate",
+              "cost_savings": "the amount of net \"run rate\" cost savings, operating expense reductions and synergies for such period projected by the Borrower in good faith to be realized as a result of actions which have been taken, which are committed to be taken or which the Borrower expects to be taken",
+              "election": "the maximum Consolidated Total Net Leverage Ratio permitted pursuant to this Section 7.11(b) shall be increased to 3.50 to 1.00 (a \"Leverage Increase Period\")"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 23187,
+              "output_tokens": 1614,
+              "turns": 4,
+              "latency_s": 13.45,
+              "cost_usd": 0.12503,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio financial covenant"
+                  }
+                },
+                {
+                  "tool": "read_section",
+                  "args": {
+                    "number": "7.11"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "WERN",
+      "group": "edge",
+      "title": "Werner Enterprises, Section 8.10(a), first test 2026-12-31",
+      "runs": [
+        {
+          "run": 1,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0386,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "8.10(a)",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": {
+              "max": 4.0
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Adjusted Covenant Period: borrower may elect 4.00x for four consecutive fiscal quarters in connection with a Material Acquisition, at most twice during the term, only if no Event of Default exists, with at least one full fiscal quarter between such periods.",
+              "Cash netting has no dollar cap, but only covers unrestricted, unencumbered cash and Cash Equivalents of the Borrower and its Domestic Subsidiaries held in US accounts. Proceeds of debt incurred at about the same time are excluded.",
+              "Run-rate synergies and cost savings add-back (b)(vii)(B) must be realizable within 18 months and is capped together with unusual and non-recurring items under (b)(vii) at 20% of Consolidated EBITDA calculated before those add-backs.",
+              "First test date is the quarter ending 2026-12-31."
+            ],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1.00",
+              "cash": "\"Unrestricted Cash and Cash Equivalents\" means, as of any date of determination, 100% of all cash and Cash Equivalents of the Borrower and its Domestic Subsidiaries that are held in bank accounts or securities accounts located in the United States",
+              "cost_savings": "the amount of any \"run rate\" synergies, operating expense reductions and other net cost savings and integration costs, in each case projected by the Borrower in connection with Permitted Acquisitions",
+              "election": "elect to increase the maximum Consolidated Total Net Leverage Ratio permitted under Section 8.10(a) to 4.00 to 1.00 for a period of four consecutive fiscal quarters in connection with a Material Acquisition"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 13763,
+              "output_tokens": 1150,
+              "turns": 3,
+              "latency_s": 9.27,
+              "cost_usd": 0.07805,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash and Cash Equivalents"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 2,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0379,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "8.10(a)",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": {
+              "max": 4.0
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Cash netting has no dollar cap, but only covers 100% of unrestricted, lien-free cash (except liens under 8.2(a) and (j)) held by the Borrower and Domestic Subsidiaries in U.S. accounts. Proceeds of debt incurred at about the same time are excluded.",
+              "Adjusted Covenant Period: the maximum rises to 4.00x for four quarters after a Material Acquisition. It can be used at most twice, only if no Event of Default exists, and needs at least one full fiscal quarter between periods.",
+              "Run-rate synergies and cost savings can be added back under (b)(vii)(B). They must be expected within 18 months, and all (b)(vii) add-backs together are capped at 20% of Consolidated EBITDA before those add-backs.",
+              "The first test date is the quarter ending December 31, 2026, which is the test date given."
+            ],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1.00",
+              "cash": "\"Unrestricted Cash and Cash Equivalents\" means, as of any date of determination, 100% of all cash and Cash Equivalents of the Borrower and its Domestic Subsidiaries that are held in bank accounts or securities accounts located in the United States, in each case that are unrestricted and not subject to any Liens",
+              "cost_savings": "the amount of any \"run rate\" synergies, operating expense reductions and other net cost savings and integration costs, in each case projected by the Borrower in connection with Permitted Acquisitions",
+              "election": "elect to increase the maximum Consolidated Total Net Leverage Ratio permitted under Section 8.10(a) to 4.00 to 1.00 for a period of four consecutive fiscal quarters in connection with a Material Acquisition"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 14779,
+              "output_tokens": 1164,
+              "turns": 3,
+              "latency_s": 10.13,
+              "cost_usd": 0.0824,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "\"Unrestricted Cash\" means"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "run": 3,
+          "passed": true,
+          "failed_checks": [],
+          "error": "",
+          "latency_s": 0.0401,
+          "cost_usd": 0.0,
+          "judge_cost_usd": 0.0,
+          "verdicts": {
+            "quotes_verbatim": {
+              "result": "pass",
+              "reason": ""
+            },
+            "right_clause": {
+              "result": "pass",
+              "reason": ""
+            },
+            "level_at_test": {
+              "result": "pass",
+              "reason": ""
+            },
+            "step_downs": {
+              "result": "pass",
+              "reason": ""
+            },
+            "election": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cash_rule": {
+              "result": "pass",
+              "reason": ""
+            },
+            "cost_savings": {
+              "result": "pass",
+              "reason": ""
+            }
+          },
+          "output": {
+            "section": "8.10(a)",
+            "max_at_test": 3.5,
+            "schedule": null,
+            "election": {
+              "max": 4.0
+            },
+            "cash": {
+              "kind": "none",
+              "usd": null
+            },
+            "cost_savings_addback": true,
+            "needs_review": [
+              "Covenant first tested at the quarter ending Dec 31, 2026, so the test date is the first test date.",
+              "Election: the maximum can rise to 4.00x for four consecutive quarters in connection with a Material Acquisition. Conditions: no Event of Default, at most two elections over the life of the agreement, and at least one full fiscal quarter between Adjusted Covenant Periods. Check whether an election is in effect.",
+              "Cash netting: no dollar cap, but only cash of the Borrower and its Domestic Subsidiaries held in US bank or securities accounts can be netted. It must be unrestricted and free of Liens other than those permitted under 8.2(a) and (j). Proceeds of debt incurred at about the same time are excluded.",
+              "Cost savings addback under (b)(vii)(B): must be realizable within 18 months and supported by a Responsible Officer certificate. All of clause (b)(vii), including unusual and non-recurring items, is capped at 20% of Consolidated EBITDA."
+            ],
+            "evidence": {
+              "covenant": "As of the last day of any fiscal quarter (commencing with the last day of the fiscal quarter of the Borrower ending December 31, 2026), permit the Consolidated Total Net Leverage Ratio to be greater than 3.50 to 1.00",
+              "election": "elect to increase the maximum Consolidated Total Net Leverage Ratio permitted under Section 8.10(a) to 4.00 to 1.00 for a period of four consecutive fiscal quarters in connection with a Material Acquisition occurring during the first of such four fiscal quarters",
+              "cash": "\"Unrestricted Cash and Cash Equivalents\" means, as of any date of determination, 100% of all cash and Cash Equivalents of the Borrower and its Domestic Subsidiaries that are held in bank accounts or securities accounts located in the United States",
+              "cost_savings": "the amount of any \"run rate\" synergies, operating expense reductions and other net cost savings and integration costs, in each case projected by the Borrower in connection with Permitted Acquisitions"
+            },
+            "unverified_quotes": [],
+            "guard_problems": [],
+            "status": "review",
+            "usage": {
+              "model": "claude-opus-5-5",
+              "input_tokens": 13763,
+              "output_tokens": 1203,
+              "turns": 3,
+              "latency_s": 9.52,
+              "cost_usd": 0.07911,
+              "tool_calls": [
+                {
+                  "tool": "search_agreement",
+                  "args": {
+                    "query": "Maximum Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated Total Net Leverage Ratio"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Unrestricted Cash and Cash Equivalents"
+                  }
+                },
+                {
+                  "tool": "read_definition",
+                  "args": {
+                    "term": "Consolidated EBITDA"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

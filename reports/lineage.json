@@ -1,0 +1,750 @@
+{
+ "AVO": [
+  {
+   "item": "cash",
+   "date": "2026-07-31",
+   "value": 47100000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2026-07-31 (0001802974-26-000043)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2025-10-31",
+   "value": 10500000.0,
+   "source": "DepreciationDepletionAndAmortization 2024-11-01 to 2025-10-31 minus 2024-11-01 to 2025-07-31 (0001802974-25-000048)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-01-31",
+   "value": 9200000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-11-01 to 2026-01-31 (0001802974-26-000022)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-04-30",
+   "value": 6700000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-02-01 to 2026-04-30 (0001802974-26-000033)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-07-31",
+   "value": 14900000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-05-01 to 2026-07-31 (0001802974-26-000043)"
+  },
+  {
+   "item": "debt",
+   "date": "2026-07-31",
+   "value": 400300000.0,
+   "source": "LongTermDebt at 2026-07-31 (0001802974-26-000043)"
+  },
+  {
+   "item": "debt_current",
+   "date": "2026-07-31",
+   "value": 11500000.0,
+   "source": "LongTermDebtCurrent at 2026-07-31 (0001802974-26-000043)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2026-07-31",
+   "value": 388900000.0,
+   "source": "LongTermDebtNoncurrent at 2026-07-31 (0001802974-26-000043)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2025-10-31",
+   "value": 28000000.0,
+   "source": "OperatingIncomeLoss 2024-11-01 to 2025-10-31 minus 2024-11-01 to 2025-07-31 (0001802974-25-000048)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-01-31",
+   "value": 2500000.0,
+   "source": "OperatingIncomeLoss 2025-11-01 to 2026-01-31 (0001802974-26-000022)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-04-30",
+   "value": -7000000.0,
+   "source": "OperatingIncomeLoss 2026-02-01 to 2026-04-30 (0001802974-26-000033)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-07-31",
+   "value": 500000.0,
+   "source": "OperatingIncomeLoss 2026-05-01 to 2026-07-31 (0001802974-26-000043)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2025-10-31",
+   "value": 3200000.0,
+   "source": "ShareBasedCompensation 2024-11-01 to 2025-10-31 minus 2024-11-01 to 2025-07-31 (0001802974-25-000048)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-01-31",
+   "value": 1400000.0,
+   "source": "ShareBasedCompensation 2025-11-01 to 2026-01-31 (0001802974-26-000022)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-04-30",
+   "value": 1400000.0,
+   "source": "ShareBasedCompensation 2025-11-01 to 2026-04-30 minus 2025-11-01 to 2026-01-31 (0001802974-26-000033)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-07-31",
+   "value": 1700000.0,
+   "source": "ShareBasedCompensation 2025-11-01 to 2026-07-31 minus 2025-11-01 to 2026-04-30 (0001802974-26-000043)"
+  }
+ ],
+ "ENS": [
+  {
+   "item": "cash",
+   "date": "2026-10-04",
+   "value": 275500000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2026-10-04 (0001628280-26-073034)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2025-12-28",
+   "value": 29677000.0,
+   "source": "DepreciationAndAmortization 2025-04-01 to 2025-12-28 minus 2025-04-01 to 2025-09-28 (0001289308-26-000004)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-03-31",
+   "value": 28992000.0,
+   "source": "DepreciationAndAmortization 2025-04-01 to 2026-03-31 minus 2025-04-01 to 2025-12-28 (0001628280-26-036900)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-07-05",
+   "value": 30495000.0,
+   "source": "DepreciationAndAmortization 2026-04-01 to 2026-07-05 (0001628280-26-056208)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-10-04",
+   "value": 28870000.0,
+   "source": "DepreciationAndAmortization 2026-04-01 to 2026-10-04 minus 2026-04-01 to 2026-07-05 (0001628280-26-073034)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2026-10-04",
+   "value": 786186000.0,
+   "source": "LongTermDebtNoncurrent at 2026-10-04 (0001628280-26-073034)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2025-12-28",
+   "value": 124244000.0,
+   "source": "OperatingIncomeLoss 2025-09-29 to 2025-12-28 (0001289308-26-000004)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-03-31",
+   "value": 123704000.0,
+   "source": "OperatingIncomeLoss 2025-04-01 to 2026-03-31 minus 2025-04-01 to 2025-12-28 (0001628280-26-036900)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-07-05",
+   "value": 151414000.0,
+   "source": "OperatingIncomeLoss 2026-04-01 to 2026-07-05 (0001628280-26-056208)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-10-04",
+   "value": 115455000.0,
+   "source": "OperatingIncomeLoss 2026-07-06 to 2026-10-04 (0001628280-26-073034)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2025-12-28",
+   "value": 7450000.0,
+   "source": "ShareBasedCompensation 2025-04-01 to 2025-12-28 minus 2025-04-01 to 2025-09-28 (0001289308-26-000004)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-03-31",
+   "value": 8108000.0,
+   "source": "ShareBasedCompensation 2025-04-01 to 2026-03-31 minus 2025-04-01 to 2025-12-28 (0001628280-26-036900)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-07-05",
+   "value": 7778000.0,
+   "source": "ShareBasedCompensation 2026-04-01 to 2026-07-05 (0001628280-26-056208)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-10-04",
+   "value": 6350000.0,
+   "source": "ShareBasedCompensation 2026-04-01 to 2026-10-04 minus 2026-04-01 to 2026-07-05 (0001628280-26-073034)"
+  }
+ ],
+ "LYTS": [
+  {
+   "item": "cash",
+   "date": "2026-09-30",
+   "value": 12805000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2026-09-30 (0001437749-26-035562)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2025-12-31",
+   "value": 3227000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-10-01 to 2025-12-31 (0001437749-26-003544)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-03-31",
+   "value": 3392000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-01-01 to 2026-03-31 (0001437749-26-015958)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-06-30",
+   "value": 6745000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-07-01 to 2026-06-30 minus 2025-07-01 to 2026-03-31 (0001437749-26-029621)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-09-30",
+   "value": 6540000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-07-01 to 2026-09-30 (0001437749-26-035562)"
+  },
+  {
+   "item": "debt",
+   "date": "2026-09-30",
+   "value": 240195000.0,
+   "source": "LongTermDebt at 2026-09-30 (0001437749-26-035562)"
+  },
+  {
+   "item": "debt_current",
+   "date": "2026-09-30",
+   "value": 10000000.0,
+   "source": "LongTermDebtCurrent at 2026-09-30 (0001437749-26-035562)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2026-09-30",
+   "value": 230195000.0,
+   "source": "LongTermDebtNoncurrent at 2026-09-30 (0001437749-26-035562)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2025-12-31",
+   "value": 8865000.0,
+   "source": "OperatingIncomeLoss 2025-10-01 to 2025-12-31 (0001437749-26-003544)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-03-31",
+   "value": 4076000.0,
+   "source": "OperatingIncomeLoss 2026-01-01 to 2026-03-31 (0001437749-26-015958)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-06-30",
+   "value": 14490000.0,
+   "source": "OperatingIncomeLoss 2025-07-01 to 2026-06-30 minus 2025-07-01 to 2026-03-31 (0001437749-26-029621)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-09-30",
+   "value": 14161000.0,
+   "source": "OperatingIncomeLoss 2026-07-01 to 2026-09-30 (0001437749-26-035562)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2025-12-31",
+   "value": 1001000.0,
+   "source": "ShareBasedCompensation 2025-07-01 to 2025-12-31 minus 2025-07-01 to 2025-09-30 (0001437749-26-003544)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-03-31",
+   "value": 716000.0,
+   "source": "ShareBasedCompensation 2025-07-01 to 2026-03-31 minus 2025-07-01 to 2025-12-31 (0001437749-26-015958)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-06-30",
+   "value": 1120000.0,
+   "source": "ShareBasedCompensation 2025-07-01 to 2026-06-30 minus 2025-07-01 to 2026-03-31 (0001437749-26-029621)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-09-30",
+   "value": 1049000.0,
+   "source": "ShareBasedCompensation 2026-07-01 to 2026-09-30 (0001437749-26-035562)"
+  }
+ ],
+ "OIS": [
+  {
+   "item": "cash",
+   "date": "2026-09-30",
+   "value": 22915000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2026-09-30 (0001121484-26-000038)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2025-12-31",
+   "value": 11388000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-01-01 to 2025-12-31 minus 2025-01-01 to 2025-09-30 (0001121484-26-000012)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-03-31",
+   "value": 8189000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-01-01 to 2026-03-31 (0001121484-26-000023)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-06-30",
+   "value": 8061000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-01-01 to 2026-06-30 minus 2026-01-01 to 2026-03-31 (0001121484-26-000033)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-09-30",
+   "value": 8046000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-01-01 to 2026-09-30 minus 2026-01-01 to 2026-06-30 (0001121484-26-000038)"
+  },
+  {
+   "item": "debt",
+   "date": "2026-09-30",
+   "value": 18423000.0,
+   "source": "LongTermDebt at 2026-09-30 (0001121484-26-000038)"
+  },
+  {
+   "item": "debt_current",
+   "date": "2026-09-30",
+   "value": 1617000.0,
+   "source": "LongTermDebtCurrent at 2026-09-30 (0001121484-26-000038)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2025-12-31",
+   "value": -113635000.0,
+   "source": "OperatingIncomeLoss 2025-01-01 to 2025-12-31 minus 2025-01-01 to 2025-09-30 (0001121484-26-000012)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-03-31",
+   "value": 4278000.0,
+   "source": "OperatingIncomeLoss 2026-01-01 to 2026-03-31 (0001121484-26-000023)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-06-30",
+   "value": 11712000.0,
+   "source": "OperatingIncomeLoss 2026-04-01 to 2026-06-30 (0001121484-26-000033)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-09-30",
+   "value": 6335000.0,
+   "source": "OperatingIncomeLoss 2026-07-01 to 2026-09-30 (0001121484-26-000038)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2025-12-31",
+   "value": 1956000.0,
+   "source": "ShareBasedCompensation 2025-01-01 to 2025-12-31 minus 2025-01-01 to 2025-09-30 (0001121484-26-000012)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-03-31",
+   "value": 1827000.0,
+   "source": "ShareBasedCompensation 2026-01-01 to 2026-03-31 (0001121484-26-000023)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-06-30",
+   "value": 3024000.0,
+   "source": "ShareBasedCompensation 2026-01-01 to 2026-06-30 minus 2026-01-01 to 2026-03-31 (0001121484-26-000033)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-09-30",
+   "value": 3701000.0,
+   "source": "ShareBasedCompensation 2026-01-01 to 2026-09-30 minus 2026-01-01 to 2026-06-30 (0001121484-26-000038)"
+  }
+ ],
+ "QNST": [
+  {
+   "item": "cash",
+   "date": "2015-06-30",
+   "value": 60468000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2015-06-30 (0001564590-18-022989)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2014-09-30",
+   "value": 5422000.0,
+   "source": "DepreciationDepletionAndAmortization 2014-07-01 to 2014-09-30 (0001193125-14-400747)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2014-12-31",
+   "value": 4986000.0,
+   "source": "DepreciationDepletionAndAmortization 2014-10-01 to 2014-12-31 (0001193125-15-037280)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2015-03-31",
+   "value": 4370000.0,
+   "source": "DepreciationDepletionAndAmortization 2015-01-01 to 2015-03-31 (0001193125-15-177129)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2015-06-30",
+   "value": 4089000.0,
+   "source": "DepreciationDepletionAndAmortization 2014-07-01 to 2015-06-30 minus 2014-07-01 to 2015-03-31 (0001193125-15-295982)"
+  },
+  {
+   "item": "debt_current",
+   "date": "2015-06-30",
+   "value": 49000.0,
+   "source": "LongTermDebtCurrent at 2015-06-30 (0001564590-16-024561)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2015-06-30",
+   "value": 15000000.0,
+   "source": "LongTermDebtNoncurrent at 2015-06-30 (0001564590-16-024561)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2014-09-30",
+   "value": -7458000.0,
+   "source": "OperatingIncomeLoss 2014-07-01 to 2014-09-30 (0001193125-15-372007)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2014-12-31",
+   "value": -5381000.0,
+   "source": "OperatingIncomeLoss 2014-10-01 to 2014-12-31 (0001564590-16-012521)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2015-03-31",
+   "value": -2681000.0,
+   "source": "OperatingIncomeLoss 2015-01-01 to 2015-03-31 (0001564590-16-018970)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2015-06-30",
+   "value": -3657000.0,
+   "source": "OperatingIncomeLoss 2014-07-01 to 2015-06-30 minus 2014-07-01 to 2015-03-31 (0001564590-17-018479)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2014-09-30",
+   "value": 2275000.0,
+   "source": "ShareBasedCompensation 2014-07-01 to 2014-09-30 (0001193125-15-372007)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2014-12-31",
+   "value": 2526000.0,
+   "source": "ShareBasedCompensation 2014-10-01 to 2014-12-31 (0001193125-15-037280)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2015-03-31",
+   "value": 2581000.0,
+   "source": "ShareBasedCompensation 2014-07-01 to 2015-03-31 minus 2014-07-01 to 2014-12-31 (0001564590-16-018970)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2015-06-30",
+   "value": 2473000.0,
+   "source": "ShareBasedCompensation 2014-07-01 to 2015-06-30 minus 2014-07-01 to 2015-03-31 (0001564590-17-018479)"
+  }
+ ],
+ "RDW": [
+  {
+   "item": "cash",
+   "date": "2026-09-30",
+   "value": 488121000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2026-09-30 (0001819810-26-000142)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2025-12-31",
+   "value": 12412000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-01-01 to 2025-12-31 minus 2025-01-01 to 2025-09-30 (0001819810-26-000029)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-03-31",
+   "value": 11250000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-01-01 to 2026-03-31 (0001819810-26-000063)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-06-30",
+   "value": 11460000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-04-01 to 2026-06-30 (0001819810-26-000124)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-09-30",
+   "value": 11214000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-07-01 to 2026-09-30 (0001819810-26-000142)"
+  },
+  {
+   "item": "debt",
+   "date": "2026-09-30",
+   "value": 47002000.0,
+   "source": "LongTermDebt at 2026-09-30 (0001819810-26-000142)"
+  },
+  {
+   "item": "debt_current",
+   "date": "2026-09-30",
+   "value": 4500000.0,
+   "source": "LongTermDebtCurrent at 2026-09-30 (0001819810-26-000142)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2026-09-30",
+   "value": 42502000.0,
+   "source": "LongTermDebtNoncurrent at 2026-09-30 (0001819810-26-000142)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2025-12-31",
+   "value": -81617000.0,
+   "source": "OperatingIncomeLoss 2025-01-01 to 2025-12-31 minus 2025-01-01 to 2025-09-30 (0001819810-26-000029)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-03-31",
+   "value": -69701000.0,
+   "source": "OperatingIncomeLoss 2026-01-01 to 2026-03-31 (0001819810-26-000063)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-06-30",
+   "value": -22090000.0,
+   "source": "OperatingIncomeLoss 2026-04-01 to 2026-06-30 (0001819810-26-000124)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-09-30",
+   "value": -26269000.0,
+   "source": "OperatingIncomeLoss 2026-07-01 to 2026-09-30 (0001819810-26-000142)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2025-12-31",
+   "value": 11399000.0,
+   "source": "ShareBasedCompensation 2025-01-01 to 2025-12-31 minus 2025-01-01 to 2025-09-30 (0001819810-26-000029)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-03-31",
+   "value": 46735000.0,
+   "source": "ShareBasedCompensation 2026-01-01 to 2026-03-31 (0001819810-26-000063)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-06-30",
+   "value": 3900000.0,
+   "source": "ShareBasedCompensation 2026-01-01 to 2026-06-30 minus 2026-01-01 to 2026-03-31 (0001819810-26-000124)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-09-30",
+   "value": 6310000.0,
+   "source": "ShareBasedCompensation 2026-01-01 to 2026-09-30 minus 2026-01-01 to 2026-06-30 (0001819810-26-000142)"
+  }
+ ],
+ "SMTC": [
+  {
+   "item": "cash",
+   "date": "2020-10-25",
+   "value": 262271000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2020-10-25 (0000088941-20-000013)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2020-01-26",
+   "value": 9311000.0,
+   "source": "DepreciationDepletionAndAmortization 2019-01-28 to 2020-01-26 minus 2019-01-28 to 2019-10-27 (0000088941-20-000003)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2020-04-26",
+   "value": 7575000.0,
+   "source": "DepreciationDepletionAndAmortization 2020-01-27 to 2020-04-26 (0000088941-21-000011)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2020-07-26",
+   "value": 6765000.0,
+   "source": "DepreciationDepletionAndAmortization 2020-01-27 to 2020-07-26 minus 2020-01-27 to 2020-04-26 (0000088941-21-000013)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2020-10-25",
+   "value": 6943000.0,
+   "source": "DepreciationDepletionAndAmortization 2020-01-27 to 2020-10-25 minus 2020-01-27 to 2020-07-26 (0000088941-21-000016)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2020-10-25",
+   "value": 183075000.0,
+   "source": "LongTermDebtNoncurrent at 2020-10-25 (0000088941-20-000013)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2020-01-26",
+   "value": 10196000.0,
+   "source": "OperatingIncomeLoss 2019-10-28 to 2020-01-26 (0000088941-20-000003)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2020-04-26",
+   "value": 15768000.0,
+   "source": "OperatingIncomeLoss 2020-01-27 to 2020-04-26 (0000088941-21-000011)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2020-07-26",
+   "value": 18756000.0,
+   "source": "OperatingIncomeLoss 2020-04-27 to 2020-07-26 (0000088941-21-000013)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2020-10-25",
+   "value": 21482000.0,
+   "source": "OperatingIncomeLoss 2020-07-27 to 2020-10-25 (0000088941-21-000016)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2020-01-26",
+   "value": 14591000.0,
+   "source": "ShareBasedCompensation 2019-01-28 to 2020-01-26 minus 2019-01-28 to 2019-10-27 (0000088941-22-000006)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2020-04-26",
+   "value": 9379000.0,
+   "source": "ShareBasedCompensation 2020-01-27 to 2020-04-26 (0000088941-21-000011)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2020-07-26",
+   "value": 13186000.0,
+   "source": "ShareBasedCompensation 2020-01-27 to 2020-07-26 minus 2020-01-27 to 2020-04-26 (0000088941-21-000013)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2020-10-25",
+   "value": 13538000.0,
+   "source": "ShareBasedCompensation 2020-01-27 to 2020-10-25 minus 2020-01-27 to 2020-07-26 (0000088941-21-000016)"
+  }
+ ],
+ "UTI": [
+  {
+   "item": "cash",
+   "date": "2026-09-30",
+   "value": 144212000.0,
+   "source": "CashAndCashEquivalentsAtCarryingValue at 2026-09-30 (0001261654-26-000024)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2025-12-31",
+   "value": 8905000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-10-01 to 2025-12-31 (0001261654-26-000006)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-03-31",
+   "value": 9045000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-01-01 to 2026-03-31 (0001261654-26-000012)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-06-30",
+   "value": 10410000.0,
+   "source": "DepreciationDepletionAndAmortization 2026-04-01 to 2026-06-30 (0001261654-26-000018)"
+  },
+  {
+   "item": "d_and_a",
+   "date": "2026-09-30",
+   "value": 12043000.0,
+   "source": "DepreciationDepletionAndAmortization 2025-10-01 to 2026-09-30 minus 2025-10-01 to 2026-06-30 (0001261654-26-000024)"
+  },
+  {
+   "item": "debt",
+   "date": "2026-09-30",
+   "value": 114326000.0,
+   "source": "LongTermDebt at 2026-09-30 (0001261654-26-000024)"
+  },
+  {
+   "item": "debt_current",
+   "date": "2026-09-30",
+   "value": 3039000.0,
+   "source": "LongTermDebtCurrent at 2026-09-30 (0001261654-26-000024)"
+  },
+  {
+   "item": "debt_noncurrent",
+   "date": "2026-09-30",
+   "value": 111287000.0,
+   "source": "LongTermDebtNoncurrent at 2026-09-30 (0001261654-26-000024)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2025-12-31",
+   "value": 15687000.0,
+   "source": "OperatingIncomeLoss 2025-10-01 to 2025-12-31 (0001261654-26-000006)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-03-31",
+   "value": 339000.0,
+   "source": "OperatingIncomeLoss 2026-01-01 to 2026-03-31 (0001261654-26-000012)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-06-30",
+   "value": 3245000.0,
+   "source": "OperatingIncomeLoss 2026-04-01 to 2026-06-30 (0001261654-26-000018)"
+  },
+  {
+   "item": "operating_income",
+   "date": "2026-09-30",
+   "value": 26265000.0,
+   "source": "OperatingIncomeLoss 2025-10-01 to 2026-09-30 minus 2025-10-01 to 2026-06-30 (0001261654-26-000024)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2025-12-31",
+   "value": 2555000.0,
+   "source": "ShareBasedCompensation 2025-10-01 to 2025-12-31 (0001261654-26-000006)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-03-31",
+   "value": 3901000.0,
+   "source": "ShareBasedCompensation 2025-10-01 to 2026-03-31 minus 2025-10-01 to 2025-12-31 (0001261654-26-000012)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-06-30",
+   "value": 2970000.0,
+   "source": "ShareBasedCompensation 2025-10-01 to 2026-06-30 minus 2025-10-01 to 2026-03-31 (0001261654-26-000018)"
+  },
+  {
+   "item": "stock_comp",
+   "date": "2026-09-30",
+   "value": 1679000.0,
+   "source": "ShareBasedCompensation 2025-10-01 to 2026-09-30 minus 2025-10-01 to 2026-06-30 (0001261654-26-000024)"
+  }
+ ]
+}
