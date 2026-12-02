@@ -784,6 +784,12 @@
   },
   {
    "item": "impairment",
+   "date": "2026-04-01",
+   "value": 0.0,
+   "source": "ImpairmentOfIntangibleAssetsExcludingGoodwill 2026-01-01 to 2026-06-30 minus the other quarters in it; quarter-end date estimated (0001437749-26-025511)"
+  },
+  {
+   "item": "impairment",
    "date": "2026-06-30",
    "value": 2600000.0,
    "source": "ImpairmentOfIntangibleAssetsExcludingGoodwill 2026-04-01 to 2026-06-30 (0001437749-26-025511)"
@@ -1099,6 +1105,12 @@
    "date": "2025-12-31",
    "value": 44200000.0,
    "source": "RestructuringSettlementAndImpairmentProvisions 2025-10-01 to 2025-12-31 (0000793074-26-000071)"
+  },
+  {
+   "item": "impairment",
+   "date": "2026-04-01",
+   "value": 0.0,
+   "source": "RestructuringSettlementAndImpairmentProvisions 2026-01-01 to 2026-06-30 minus the other quarters in it; quarter-end date estimated (0000793074-26-000140)"
   },
   {
    "item": "impairment",

@@ -77,6 +77,26 @@ def discrete_quarters(cf: dict, tag: str) -> dict[str, tuple[float, str]]:
                 g = prev[0]
                 out[e] = (float(f["val"]) - float(g["val"]), f"{tag} {S} to {e} minus {S} to {g['end']} ({f['accn']})")
                 break
+    # A 10-Q missing from company facts leaves a hole. Fill it when a year-to-date fact covers it and
+    # every other quarter in that span is known: the missing quarter is the difference.
+    for f in sorted(facts, key=lambda f: f["end"]):
+        S, E = _d(f["start"]), _d(f["end"])
+        n = round((E - S).days / 91)
+        if n < 2:
+            continue
+        inside = sorted(e for e in out if S < _d(e) <= E)
+        if len(inside) != n - 1:
+            continue
+        edges = [S - timedelta(days=1)] + [_d(e) for e in inside] + ([] if f["end"] in out else [E])
+        gap = next((a for a, b in zip(edges, edges[1:]) if (b - a).days > 150), None)
+        if f["end"] not in out:
+            miss = E
+        elif gap is not None:
+            miss = gap + timedelta(days=91)
+        else:
+            continue
+        val = float(f["val"]) - sum(out[e][0] for e in inside)
+        out[miss.isoformat()] = (val, f"{tag} {f['start']} to {f['end']} minus the other quarters in it; quarter-end date estimated ({f['accn']})")
     return out
 
 
