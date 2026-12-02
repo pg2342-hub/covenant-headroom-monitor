@@ -20,13 +20,13 @@ li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padd
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
 <h1>Covenant reader go-live gate <span class="decision">GO</span></h1>
-<p class="muted">Agent <code>agent:claude_replay</code>, 12 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 41.2 ms per case.</p>
+<p class="muted">Agent <code>agent:claude_replay</code>, 12 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 35.8 ms per case.</p>
 <ul><li>every rule held on all 3 run(s), no critical failures</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
-<th>Critical failures</th></tr><tr><td>1</td><td>11 of 12</td><td>0</td></tr><tr><td>2</td><td>11 of 12</td><td>0</td></tr><tr><td>3</td><td>12 of 12</td><td>0</td></tr></table></div>
+<th>Critical failures</th></tr><tr><td>1</td><td>12 of 12</td><td>0</td></tr><tr><td>2</td><td>12 of 12</td><td>0</td></tr><tr><td>3</td><td>12 of 12</td><td>0</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
-<th>Result</th></tr><tr><td>all agreements</td><td>1</td><td>11 of 12</td><td>11</td><td>held</td></tr><tr><td>edge agreements</td><td>1</td><td>6 of 7</td><td>6</td><td>held</td></tr><tr><td>all agreements</td><td>2</td><td>11 of 12</td><td>11</td><td>held</td></tr><tr><td>edge agreements</td><td>2</td><td>6 of 7</td><td>6</td><td>held</td></tr><tr><td>all agreements</td><td>3</td><td>12 of 12</td><td>11</td><td>held</td></tr><tr><td>edge agreements</td><td>3</td><td>7 of 7</td><td>6</td><td>held</td></tr></table></div>
-<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>QuinStreet, Section 6.11(a)</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+<th>Result</th></tr><tr><td>all agreements</td><td>1</td><td>12 of 12</td><td>11</td><td>held</td></tr><tr><td>edge agreements</td><td>1</td><td>7 of 7</td><td>6</td><td>held</td></tr><tr><td>all agreements</td><td>2</td><td>12 of 12</td><td>11</td><td>held</td></tr><tr><td>edge agreements</td><td>2</td><td>7 of 7</td><td>6</td><td>held</td></tr><tr><td>all agreements</td><td>3</td><td>12 of 12</td><td>11</td><td>held</td></tr><tr><td>edge agreements</td><td>3</td><td>7 of 7</td><td>6</td><td>held</td></tr></table></div>
+<h2>Cases</h2><details><summary><span class='mark ok'>✓</span> <b>QuinStreet, Section 6.11(a)</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 35 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.11(a)&quot;,
  &quot;max_at_test&quot;: 3.25,
  &quot;schedule&quot;: null,
@@ -99,7 +99,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 35 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 33 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.11(a)&quot;,
  &quot;max_at_test&quot;: 3.25,
  &quot;schedule&quot;: null,
@@ -173,7 +173,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 34 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 29 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.11(a)&quot;,
  &quot;max_at_test&quot;: 3.25,
  &quot;schedule&quot;: null,
@@ -246,7 +246,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Semtech, Section 7.15(a), covenant drafted as &quot;Maintain ... of greater than&quot;</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 57 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Semtech, Section 7.15(a), covenant drafted as &quot;Maintain ... of greater than&quot;</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 46 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.15(a)&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -314,7 +314,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 52 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 46 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.15(a)&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -381,7 +381,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 52 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.15(a)&quot;,
  &quot;max_at_test&quot;: 4,
  &quot;schedule&quot;: null,
@@ -455,7 +455,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Universal Technical Institute, Section 6.1, first test 2026-09-30</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 27 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Universal Technical Institute, Section 6.1, first test 2026-09-30</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 24 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.1&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -537,7 +537,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 27 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 24 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.1&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -619,7 +619,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 28 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 25 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.1&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -701,7 +701,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Superior Group of Companies, Section 9.14</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 30 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Superior Group of Companies, Section 9.14</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 24 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.14&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -790,7 +790,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 30 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 25 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.14&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -884,7 +884,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 31 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 28 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.14&quot;,
  &quot;max_at_test&quot;: 4,
  &quot;schedule&quot;: null,
@@ -973,7 +973,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Mission Produce, Section 7.11(a), only cash above $5 million nets</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 37 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Mission Produce, Section 7.11(a), only cash above $5 million nets</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 36 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11(a)&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -1044,7 +1044,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 37 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 32 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11(a)&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -1113,7 +1113,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 38 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 29 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11(a)&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -1183,7 +1183,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>LSI Industries, Section 9.14, steps down to 3.50x</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 28 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>LSI Industries, Section 9.14, steps down to 3.50x</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 24 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.14&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: [
@@ -1271,7 +1271,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 28 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 26 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.14&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: [
@@ -1365,7 +1365,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 28 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 22 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.14&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: [
@@ -1471,7 +1471,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Varex Imaging, Section 6.12(a), table with step-downs</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 50 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Varex Imaging, Section 6.12(a), table with step-downs</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.12(a)&quot;,
  &quot;max_at_test&quot;: 4.25,
  &quot;schedule&quot;: [
@@ -1553,7 +1553,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 51 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 46 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.12(a)&quot;,
  &quot;max_at_test&quot;: 4.25,
  &quot;schedule&quot;: [
@@ -1635,7 +1635,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 49 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 38 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;6.12(a)&quot;,
  &quot;max_at_test&quot;: 4.25,
  &quot;schedule&quot;: [
@@ -1717,7 +1717,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>EnerSys, Section 7.09</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 55 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>EnerSys, Section 7.09</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 45 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.09&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -1803,7 +1803,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 52 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 48 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.09&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -1896,7 +1896,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 54 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.09&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -1988,7 +1988,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Redwire, Section 7.11, table with a &quot;3:25&quot; typo and a malformed cash cap</b> <span class='muted'>edge · 1 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 55 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read [(&#x27;2026-03-31&#x27;, 3.25), (&#x27;2026-06-30&#x27;, 3.25), (&#x27;2026-09-30&#x27;, 2.75), (&#x27;2026-12-31&#x27;, 2.75), (None, 2.5)]</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Redwire, Section 7.11, table with a &quot;3:25&quot; typo and a malformed cash cap</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 47 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11&quot;,
  &quot;max_at_test&quot;: 2.75,
  &quot;schedule&quot;: [
@@ -2089,7 +2089,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 52 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read [(&#x27;2026-03-31&#x27;, 3.25), (&#x27;2026-06-30&#x27;, 3.25), (&#x27;2026-09-30&#x27;, 2.75), (&#x27;2026-12-31&#x27;, 2.75), (None, 2.5)]</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 44 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11&quot;,
  &quot;max_at_test&quot;: 2.75,
  &quot;schedule&quot;: [
@@ -2177,7 +2177,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 52 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 45 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11&quot;,
  &quot;max_at_test&quot;: 2.75,
  &quot;schedule&quot;: [
@@ -2263,7 +2263,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Oil States, Section 9.13(a), cash cap only while loans are outstanding</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Oil States, Section 9.13(a), cash cap only while loans are outstanding</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 38 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.13(a)&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -2336,7 +2336,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 33 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.13(a)&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -2410,7 +2410,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 36 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;9.13(a)&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -2484,7 +2484,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Corsair Gaming, Section 7.11(b)</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Corsair Gaming, Section 7.11(b)</b> <span class='muted'>routine · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 32 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11(b)&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -2552,7 +2552,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 42 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 36 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11(b)&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -2620,7 +2620,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 45 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 48 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;7.11(b)&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -2688,7 +2688,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Werner Enterprises, Section 8.10(a), first test 2026-12-31</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 39 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details><summary><span class='mark ok'>✓</span> <b>Werner Enterprises, Section 8.10(a), first test 2026-12-31</b> <span class='muted'>edge · 3 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: pass · 38 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;8.10(a)&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -2749,7 +2749,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 38 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: pass · 40 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;8.10(a)&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -2810,7 +2810,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
    }
   ]
  }
-}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 40 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: pass · 39 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='pass'><code>right_clause</code> PASS (critical)</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;8.10(a)&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,

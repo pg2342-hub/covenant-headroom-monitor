@@ -14,7 +14,7 @@ Agent `agent:rules_agent`, 12 cases, 3 run(s).
 | 2 | 0 of 12 | 18 |
 | 3 | 0 of 12 | 18 |
 
-Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 643.2 ms per case.
+Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 578.8 ms per case.
 
 ## Cases
 

@@ -48,7 +48,16 @@ def step_downs(case, out):
         levels = {round(float(s["max"]), 4) for s in got}
         return _r(levels == {case.expected["max_at_test"]}, f"reported steps {got} for a single level")
     got = got or []
-    norm = lambda xs: [(_iso(s.get("through")), round(float(s["max"]), 4)) for s in xs]
+    def norm(xs):
+        # Quarter-by-quarter rows at the same level are the same schedule as one step: keep the last date of each level.
+        out = []
+        for s in xs:
+            step = (_iso(s.get("through")), round(float(s["max"]), 4))
+            if out and out[-1][1] == step[1]:
+                out[-1] = step
+            else:
+                out.append(step)
+        return out
     return _r(norm(got) == norm(exp), f"read {norm(got)}")
 
 

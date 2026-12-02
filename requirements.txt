@@ -1,5 +1,5 @@
 golive-gate==0.1.1
 anthropic>=0.80
-duckdb>=1.1
+duckdb>=1.3
 pyyaml
 pytest

@@ -26,16 +26,26 @@ WINDOW w AS (PARTITION BY ticker, item ORDER BY period_end ROWS BETWEEN 3 PRECED
 CREATE OR REPLACE VIEW ltm_ok AS
 SELECT * FROM ltm WHERE n_quarters = 4 AND date_diff('day', first_quarter_end, period_end) BETWEEN 250 AND 300;
 
+-- Add-backs that are reported only some quarters (impairments) sum whatever falls in the twelve months.
+CREATE OR REPLACE VIEW addbacks AS
+SELECT o.ticker, o.period_end, f.item, SUM(f.value) AS ltm_value
+FROM ltm_ok o JOIN flows f ON f.ticker = o.ticker AND f.item IN ('stock_comp', 'impairment')
+ AND f.period_end > o.period_end - INTERVAL 300 DAY AND f.period_end <= o.period_end
+WHERE o.item = 'operating_income'
+GROUP BY ALL;
+
 CREATE OR REPLACE VIEW ebitda AS
 SELECT o.ticker, o.period_end,
        o.ltm_value AS ltm_operating_income,
        d.ltm_value AS ltm_d_and_a,
        COALESCE(s.ltm_value, 0) AS ltm_stock_comp,
+       COALESCE(i.ltm_value, 0) AS ltm_impairment,
        o.ltm_value + d.ltm_value AS ebitda_reported,
-       o.ltm_value + d.ltm_value + COALESCE(s.ltm_value, 0) AS ebitda_proxy
+       o.ltm_value + d.ltm_value + COALESCE(s.ltm_value, 0) + COALESCE(i.ltm_value, 0) AS ebitda_proxy
 FROM ltm_ok o
 JOIN ltm_ok d ON d.ticker = o.ticker AND d.period_end = o.period_end AND d.item = 'd_and_a'
-LEFT JOIN ltm_ok s ON s.ticker = o.ticker AND s.period_end = o.period_end AND s.item = 'stock_comp'
+LEFT JOIN addbacks s ON s.ticker = o.ticker AND s.period_end = o.period_end AND s.item = 'stock_comp'
+LEFT JOIN addbacks i ON i.ticker = o.ticker AND i.period_end = o.period_end AND i.item = 'impairment'
 WHERE o.item = 'operating_income';
 
 CREATE OR REPLACE VIEW debt AS
@@ -55,7 +65,7 @@ SELECT e.ticker, e.period_end,
 FROM ebitda e;
 
 CREATE OR REPLACE VIEW headroom AS
-SELECT e.ticker, e.period_end, e.ebitda_reported, e.ebitda_proxy, d.gross_debt, d.cash,
+SELECT e.ticker, e.period_end, e.ltm_operating_income, e.ltm_d_and_a, e.ltm_stock_comp, e.ltm_impairment, e.ebitda_reported, e.ebitda_proxy, d.gross_debt, d.cash,
        CASE t.cash_kind
          WHEN 'cap' THEN LEAST(d.cash, t.cash_usd)
          WHEN 'conditional_cap' THEN LEAST(d.cash, t.cash_usd)
@@ -80,8 +90,21 @@ FROM headroom;
 CREATE OR REPLACE VIEW monitor_trend AS
 SELECT *,
        headroom_x - LAG(headroom_x) OVER (PARTITION BY ticker ORDER BY period_end) AS headroom_change,
+       gross_debt / NULLIF(LAG(gross_debt) OVER (PARTITION BY ticker ORDER BY period_end), 0) - 1 AS debt_change,
        ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY period_end DESC) AS recency
 FROM monitor;
+
+-- Read-only flags for an analyst. None of them is a covenant breach call.
+CREATE OR REPLACE VIEW monitor_flags AS
+SELECT *,
+       list_filter([
+         CASE WHEN ebitda_proxy <= 0 THEN 'EBITDA proxy is negative: covenant EBITDA add-backs decide this one' END,
+         CASE WHEN debt_change > 0.5 THEN 'debt up ' || CAST(ROUND(debt_change * 100) AS INTEGER) || '% this quarter: check pro forma EBITDA for an acquisition' END,
+         CASE WHEN headroom_x < 0 THEN 'proxy leverage above the covenant level: check the compliance certificate' END,
+         CASE WHEN headroom_x >= 0 AND headroom_x < 0.5 THEN 'under half a turn of headroom' END,
+         CASE WHEN headroom_change < -0.5 THEN 'headroom down more than half a turn from last quarter' END
+       ], lambda x: x IS NOT NULL) AS flags
+FROM monitor_trend;
 """
 
 
@@ -112,7 +135,7 @@ def build(terms: dict[str, dict], tickers: list[str], xbrl_dir: Path = financial
 
 
 def latest(con: duckdb.DuckDBPyConnection, quarters: int = 4) -> list[dict]:
-    cur = con.execute("SELECT * FROM monitor_trend WHERE recency <= ? ORDER BY ticker, period_end", [quarters])
+    cur = con.execute("SELECT * FROM monitor_flags WHERE recency <= ? ORDER BY ticker, period_end", [quarters])
     cols = [c[0] for c in cur.description]
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 

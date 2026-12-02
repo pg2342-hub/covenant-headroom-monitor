@@ -8,11 +8,11 @@ Agent `agent:claude_replay`, 12 cases, 3 run(s).
 
 | Run | Passed | Critical failures |
 |---|---|---|
-| 1 | 11 of 12 | 0 |
-| 2 | 11 of 12 | 0 |
+| 1 | 12 of 12 | 0 |
+| 2 | 12 of 12 | 0 |
 | 3 | 12 of 12 | 0 |
 
-Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 41.2 ms per case.
+Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 35.8 ms per case.
 
 ## Cases
 
@@ -26,7 +26,7 @@ Agent cost 0.0000 USD, judge cost 0.0000 USD, mean latency 41.2 ms per case.
 | LSI Industries, Section 9.14, steps down to 3.50x | edge | 3 of 3 runs |  |
 | Varex Imaging, Section 6.12(a), table with step-downs | edge | 3 of 3 runs |  |
 | EnerSys, Section 7.09 | routine | 3 of 3 runs |  |
-| Redwire, Section 7.11, table with a "3:25" typo and a malformed cash cap | edge | 1 of 3 runs | step_downs |
+| Redwire, Section 7.11, table with a "3:25" typo and a malformed cash cap | edge | 3 of 3 runs |  |
 | Oil States, Section 9.13(a), cash cap only while loans are outstanding | edge | 3 of 3 runs |  |
 | Corsair Gaming, Section 7.11(b) | routine | 3 of 3 runs |  |
 | Werner Enterprises, Section 8.10(a), first test 2026-12-31 | edge | 3 of 3 runs |  |

@@ -20,13 +20,13 @@ li.fail{font-weight:600}li.na{color:var(--muted)}pre{background:var(--soft);padd
 font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size:13px}
 </style></head><body><main>
 <h1>Covenant reader go-live gate <span class="decision">NO-GO</span></h1>
-<p class="muted">Agent <code>agent:rules_agent</code>, 12 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 643.2 ms per case.</p>
+<p class="muted">Agent <code>agent:rules_agent</code>, 12 cases, 3 run(s). Agent cost $0.0000, judge cost $0.0000, mean latency 578.8 ms per case.</p>
 <ul><li>all 3 runs: 18 critical failure(s): right_clause on case QNST, right_clause on case SMTC, level_at_test on case SMTC, right_clause on case UTI, level_at_test on case UTI, right_clause on case SGC, level_at_test on case SGC, right_clause on case AVO, right_clause on case LYTS, right_clause on case VREX, level_at_test on case VREX, right_clause on case ENS, level_at_test on case ENS, right_clause on case RDW, level_at_test on case RDW, right_clause on case OIS, right_clause on case CRSR, right_clause on case WERN</li><li>all 3 runs: all agreements passed 0 of 12, needs 11 (no-go)</li><li>all 3 runs: edge agreements passed 0 of 7, needs 6 (partial)</li></ul>
 <h2>Pass counts by run</h2><div class="scroll"><table><tr><th>Run</th><th>Passed</th>
 <th>Critical failures</th></tr><tr><td>1</td><td>0 of 12</td><td>18</td></tr><tr><td>2</td><td>0 of 12</td><td>18</td></tr><tr><td>3</td><td>0 of 12</td><td>18</td></tr></table></div>
 <h2>Gate rules</h2><div class="scroll"><table><tr><th>Rule</th><th>Run</th><th>Passed</th><th>Needs</th>
 <th>Result</th></tr><tr><td>all agreements</td><td>1</td><td>0 of 12</td><td>11</td><td>broke (no-go)</td></tr><tr><td>edge agreements</td><td>1</td><td>0 of 7</td><td>6</td><td>broke (partial)</td></tr><tr><td>all agreements</td><td>2</td><td>0 of 12</td><td>11</td><td>broke (no-go)</td></tr><tr><td>edge agreements</td><td>2</td><td>0 of 7</td><td>6</td><td>broke (partial)</td></tr><tr><td>all agreements</td><td>3</td><td>0 of 12</td><td>11</td><td>broke (no-go)</td></tr><tr><td>edge agreements</td><td>3</td><td>0 of 7</td><td>6</td><td>broke (partial)</td></tr></table></div>
-<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>QuinStreet, Section 6.11(a)</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 718 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+<h2>Cases</h2><details open><summary><span class='mark bad'>✗</span> <b>QuinStreet, Section 6.11(a)</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 709 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.25&quot;,
  &quot;max_at_test&quot;: 3.25,
  &quot;schedule&quot;: null,
@@ -43,7 +43,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 777 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 708 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.25&quot;,
  &quot;max_at_test&quot;: 3.25,
  &quot;schedule&quot;: null,
@@ -60,7 +60,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 756 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 638 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.25, covenant is 6.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.25&quot;,
  &quot;max_at_test&quot;: 3.25,
  &quot;schedule&quot;: null,
@@ -77,7 +77,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Semtech, Section 7.15(a), covenant drafted as &quot;Maintain ... of greater than&quot;</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 392 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Semtech, Section 7.15(a), covenant drafted as &quot;Maintain ... of greater than&quot;</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 382 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.00&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -94,7 +94,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 410 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 392 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.00&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -111,7 +111,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 381 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 346 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.15</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.0, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.00&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -128,7 +128,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Universal Technical Institute, Section 6.1, first test 2026-09-30</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 51 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Universal Technical Institute, Section 6.1, first test 2026-09-30</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 43 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;2.50&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -164,7 +164,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 52 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 41 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 6.1</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 2.5, agreement says 3.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;2.50&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -182,7 +182,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Superior Group of Companies, Section 9.14</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 638 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Superior Group of Companies, Section 9.14</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 605 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -199,7 +199,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 654 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 630 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -216,7 +216,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 641 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 588 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 9.14</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 3.5, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -233,7 +233,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Mission Produce, Section 7.11(a), only cash above $5 million nets</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 897 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Mission Produce, Section 7.11(a), only cash above $5 million nets</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 703 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -251,7 +251,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 915 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 687 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -269,7 +269,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 886 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 728 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is floor</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -287,7 +287,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>LSI Industries, Section 9.14, steps down to 3.50x</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 643 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>LSI Industries, Section 9.14, steps down to 3.50x</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 606 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;4.00&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -305,7 +305,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 631 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 606 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;4.00&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -323,7 +323,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 688 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 673 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.00, covenant is 9.14</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;4.00&quot;,
  &quot;max_at_test&quot;: 4.0,
  &quot;schedule&quot;: null,
@@ -358,7 +358,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 226 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 237 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;0.25&quot;,
  &quot;max_at_test&quot;: 0.25,
  &quot;schedule&quot;: null,
@@ -375,7 +375,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 247 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 221 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 0.25, covenant is 6.12</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 0.25, agreement says 4.25</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;0.25&quot;,
  &quot;max_at_test&quot;: 0.25,
  &quot;schedule&quot;: null,
@@ -392,7 +392,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>EnerSys, Section 7.09</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 1082 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>EnerSys, Section 7.09</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 996 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;4.25&quot;,
  &quot;max_at_test&quot;: 4.25,
  &quot;schedule&quot;: null,
@@ -409,7 +409,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1186 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 1061 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;4.25&quot;,
  &quot;max_at_test&quot;: 4.25,
  &quot;schedule&quot;: null,
@@ -426,7 +426,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1195 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 1009 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 4.25, covenant is 7.09</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 4.25, agreement says 4.0</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;4.25&quot;,
  &quot;max_at_test&quot;: 4.25,
  &quot;schedule&quot;: null,
@@ -443,7 +443,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Redwire, Section 7.11, table with a &quot;3:25&quot; typo and a malformed cash cap</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 312 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Redwire, Section 7.11, table with a &quot;3:25&quot; typo and a malformed cash cap</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 288 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;1.00&quot;,
  &quot;max_at_test&quot;: 1.0,
  &quot;schedule&quot;: null,
@@ -460,7 +460,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 342 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 383 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;1.00&quot;,
  &quot;max_at_test&quot;: 1.0,
  &quot;schedule&quot;: null,
@@ -477,7 +477,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 340 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 309 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 1.00, covenant is 7.11</li><li class='fail'><code>level_at_test</code> FAIL (critical): read 1.0, agreement says 2.75</li><li class='fail'><code>step_downs</code> FAIL: read []</li><li class='pass'><code>election</code> PASS</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is ambiguous</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;1.00&quot;,
  &quot;max_at_test&quot;: 1.0,
  &quot;schedule&quot;: null,
@@ -494,7 +494,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Oil States, Section 9.13(a), cash cap only while loans are outstanding</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 988 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Oil States, Section 9.13(a), cash cap only while loans are outstanding</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 804 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;2.50&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -512,7 +512,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 982 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 819 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;2.50&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -530,7 +530,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 969 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 922 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 2.50, covenant is 9.13</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read cap, agreement is conditional_cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;2.50&quot;,
  &quot;max_at_test&quot;: 2.5,
  &quot;schedule&quot;: null,
@@ -548,7 +548,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Corsair Gaming, Section 7.11(b)</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 922 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Corsair Gaming, Section 7.11(b)</b> <span class='muted'>routine · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 754 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.00&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -565,7 +565,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 844 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 793 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.00&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -582,7 +582,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 932 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 777 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.00, covenant is 7.11</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='fail'><code>cash_rule</code> FAIL: read none, agreement is cap</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.00&quot;,
  &quot;max_at_test&quot;: 3.0,
  &quot;schedule&quot;: null,
@@ -599,7 +599,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Werner Enterprises, Section 8.10(a), first test 2026-12-31</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 762 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div></details><details open><summary><span class='mark bad'>✗</span> <b>Werner Enterprises, Section 8.10(a), first test 2026-12-31</b> <span class='muted'>edge · 0 of 3 runs</span></summary><div class='run'><div class='runhead'>Run 1: FAIL · 659 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -616,7 +616,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 702 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 2: FAIL · 627 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,
@@ -633,7 +633,7 @@ font-size:12px;margin:4px 0}code{font-size:13px}footer{margin-top:40px;font-size
  &quot;unverified_quotes&quot;: [],
  &quot;guard_problems&quot;: [],
  &quot;status&quot;: &quot;ready&quot;
-}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 696 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
+}</pre></div><div class='run'><div class='runhead'>Run 3: FAIL · 792 ms</div><ul><li class='pass'><code>quotes_verbatim</code> PASS (critical)</li><li class='fail'><code>right_clause</code> FAIL (critical): cited 3.50, covenant is 8.10</li><li class='pass'><code>level_at_test</code> PASS (critical)</li><li class='pass'><code>step_downs</code> PASS</li><li class='fail'><code>election</code> FAIL: missed it</li><li class='pass'><code>cash_rule</code> PASS</li><li class='pass'><code>cost_savings</code> PASS</li></ul><pre>{
  &quot;section&quot;: &quot;3.50&quot;,
  &quot;max_at_test&quot;: 3.5,
  &quot;schedule&quot;: null,

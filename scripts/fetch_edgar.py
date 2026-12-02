@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -21,6 +22,14 @@ from monitor.text import html_to_text  # noqa: E402
 
 UA = os.environ.get("SEC_USER_AGENT", "covenant-headroom-monitor github.com/pg2342-hub/covenant-headroom-monitor")
 KEEP = {t for tags in [*FLOW_TAGS.values(), *STOCK_TAGS.values()] for t in tags}
+# Keep every tag that could feed EBITDA or net debt, so a new mapping never needs a refetch. Facts from 2022 on.
+KEEP_RE = re.compile(r"Depreciation|Amortization|Impairment|OperatingIncome|IncomeLossFromContinuingOperationsBefore|InterestExpense|Debt|LineOfCredit|Cash|ShareBased|Restructuring|Borrowings")
+SINCE = "2022-01-01"
+
+
+def _slim(tag: dict) -> dict:
+    usd = [r for r in tag.get("units", {}).get("USD", []) if r.get("end", "") >= SINCE]
+    return {"units": {"USD": usd}} if usd else {}
 
 
 def get(url: str) -> bytes:
@@ -51,7 +60,8 @@ def main() -> None:
         facts_url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(b['cik']):010d}.json"
         cf = json.loads(get(facts_url))
         slim = {"cik": cf.get("cik"), "entityName": cf.get("entityName"),
-                "facts": {"us-gaap": {k: v for k, v in cf.get("facts", {}).get("us-gaap", {}).items() if k in KEEP}}}
+                "facts": {"us-gaap": {k: sv for k, v in cf.get("facts", {}).get("us-gaap", {}).items()
+                                      if (k in KEEP or KEEP_RE.search(k)) and (sv := _slim(v))}}}
         (ROOT / "data" / "xbrl" / f"{b['ticker']}.json").write_text(json.dumps(slim), encoding="utf-8")
         manifest.append({"ticker": b["ticker"], "agreement_url": url, "agreement_chars": len(text), "xbrl_url": facts_url,
                          "xbrl_tags": sorted(slim["facts"]["us-gaap"])})

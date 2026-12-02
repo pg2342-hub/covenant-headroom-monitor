@@ -15,12 +15,21 @@ XBRL = ROOT / "data" / "xbrl"
 FLOW_TAGS = {
     "operating_income": ["OperatingIncomeLoss"],
     "d_and_a": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
-                "DepreciationAmortizationAndAccretionNet", "DepreciationAmortizationAndOther"],
+                "DepreciationAmortizationAndAccretionNet", "DepreciationAmortizationAndOther",
+                "CostDepreciationAmortizationAndDepletion"],
     "stock_comp": ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"],
+    "impairment": ["AssetImpairmentCharges", "GoodwillAndIntangibleAssetImpairment", "GoodwillImpairmentLoss",
+                   "ImpairmentOfLongLivedAssetsHeldForUse", "ImpairmentOfIntangibleAssetsExcludingGoodwill"],
 }
+# Used only for quarters the main tags miss: pre-tax income plus interest, depreciation plus amortization.
+PRETAX = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+          "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"]
+INTEREST = ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt", "InterestIncomeExpenseNonoperatingNet"]
+DEPRECIATION = ["Depreciation", "DepreciationNonproduction"]
+AMORTIZATION = ["AmortizationOfIntangibleAssets"]
 STOCK_TAGS = {
     "debt": ["LongTermDebt", "DebtLongtermAndShorttermCombinedAmount", "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities"],
-    "debt_noncurrent": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations"],
+    "debt_noncurrent": ["LongTermDebtNoncurrent", "LongTermDebtAndCapitalLeaseObligations", "LongTermLineOfCredit"],
     "debt_current": ["LongTermDebtCurrent", "DebtCurrent"],
     "cash": ["CashAndCashEquivalentsAtCarryingValue", "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents"],
 }
@@ -77,21 +86,36 @@ def load(ticker: str, folder: Path = XBRL) -> dict:
     return json.loads((folder / f"{ticker}.json").read_text(encoding="utf-8"))
 
 
+def _first(cf: dict, tags: list[str], fn) -> dict[str, tuple[float, str]]:
+    """Per date, the value from the first tag in priority order that reports it."""
+    out: dict[str, tuple[float, str]] = {}
+    for tag in tags:
+        for e, v in fn(cf, tag).items():
+            out.setdefault(e, v)
+    return out
+
+
 def rows(ticker: str, cf: dict) -> tuple[list[tuple], list[tuple]]:
     """(quarterly flow rows, balance rows) as (ticker, item, date, value, source)."""
     flows, stocks = [], []
     for item, tags in FLOW_TAGS.items():
-        for tag in tags:
-            q = discrete_quarters(cf, tag)
-            if q:
-                flows += [(ticker, item, e, v, src) for e, (v, src) in q.items()]
-                break
+        q = _first(cf, tags, discrete_quarters)
+        if item == "operating_income":
+            pre, intr = _first(cf, PRETAX, discrete_quarters), _first(cf, INTEREST, discrete_quarters)
+            for e in pre.keys() - q.keys():
+                if e in intr:
+                    i = intr[e][0]
+                    i = -i if i < 0 else i  # a net nonoperating tag is negative when it is an expense
+                    q[e] = (pre[e][0] + i, f"pre-tax income plus interest: {pre[e][1]}; {intr[e][1]}")
+        if item == "d_and_a":
+            dep, amo = _first(cf, DEPRECIATION, discrete_quarters), _first(cf, AMORTIZATION, discrete_quarters)
+            for e in dep.keys() - q.keys():
+                a = amo.get(e, (0.0, "no amortization tag"))
+                q[e] = (dep[e][0] + a[0], f"depreciation plus amortization: {dep[e][1]}; {a[1]}")
+        flows += [(ticker, item, e, v, src) for e, (v, src) in q.items()]
     for item, tags in STOCK_TAGS.items():
-        for tag in tags:
-            p = point(cf, tag)
-            if p:
-                stocks += [(ticker, item, e, v, src) for e, (v, src) in p.items()]
-                break
+        p = _first(cf, tags, point)
+        stocks += [(ticker, item, e, v, src) for e, (v, src) in p.items()]
     return flows, stocks
 
 
