@@ -15,7 +15,9 @@ jobs:
       - name: Download agreements and XBRL facts from SEC EDGAR
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python scripts/fetch_edgar.py
+        run: |
+          test -n "$SEC_USER_AGENT" || { echo "Add the SEC_USER_AGENT repository secret (a name and contact email, as SEC asks) first"; exit 1; }
+          python scripts/fetch_edgar.py
       - name: Commit the data
         run: |
           git config user.name "Pranav Gudise"
